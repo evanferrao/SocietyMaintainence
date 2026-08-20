@@ -8,7 +8,7 @@ import { StatusBadge } from '@/components/StatusBadge';
 import { PriorityBadge } from '@/components/PriorityBadge';
 import { ComplaintTimeline } from '@/components/ComplaintTimeline';
 import { Role } from '@/lib/types';
-import { ArrowLeft, Calendar, Tag, User as UserIcon, CheckCircle2, Image as ImageIcon } from 'lucide-react';
+import { ArrowLeft, Calendar, CheckCircle2, Image as ImageIcon } from 'lucide-react';
 
 interface ComplaintDetailPageProps {
   params: Promise<{ id: string }>;
@@ -124,6 +124,7 @@ export default async function ResidentComplaintDetailPage({ params }: ComplaintD
               Attached Photo
             </h2>
             <div className="inline-block rounded-xl overflow-hidden border border-slate-200 shadow-2xs max-w-md">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={complaint.photoUrl}
                 alt="Complaint Attached Photo"

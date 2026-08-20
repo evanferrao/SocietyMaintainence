@@ -37,8 +37,9 @@ export async function POST(request: Request) {
     const photoUrl = `data:${file.type};base64,${buffer.toString('base64')}`;
 
     return NextResponse.json({ photoUrl });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Photo upload error:', error);
-    return NextResponse.json({ error: error.message || 'Failed to process photo' }, { status: 500 });
+    const message = error instanceof Error ? error.message : 'Failed to process photo';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

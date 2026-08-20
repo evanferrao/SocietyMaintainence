@@ -58,7 +58,7 @@ async function main() {
     { name: 'Manoj Tiwari (Flat 903)', email: 'manoj.tiwari@example.com' },
   ];
 
-  const seededResidents: Record<string, any> = {};
+  const seededResidents: Record<string, { id: string; name: string; email: string }> = {};
 
   for (const resDef of residentDefinitions) {
     const user = await prisma.user.upsert({

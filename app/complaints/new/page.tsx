@@ -3,17 +3,8 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Send, UploadCloud, X, AlertCircle, CheckCircle2 } from 'lucide-react';
-
-const CATEGORIES = [
-  'Plumbing',
-  'Electrical',
-  'Cleaning',
-  'Security',
-  'Water',
-  'Parking',
-  'Other',
-];
+import { ArrowLeft, Send, UploadCloud, X, AlertCircle } from 'lucide-react';
+import { COMPLAINT_CATEGORIES } from '@/lib/types';
 
 export default function NewComplaintPage() {
   const router = useRouter();
@@ -105,8 +96,8 @@ export default function NewComplaintPage() {
 
       router.push(`/complaints/${complaintData.complaint.id}`);
       router.refresh();
-    } catch (err: any) {
-      setError(err.message || 'An error occurred while submitting');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'An error occurred while submitting');
       setLoading(false);
     }
   };
@@ -149,7 +140,7 @@ export default function NewComplaintPage() {
               Issue Category <span className="text-rose-500">*</span>
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {CATEGORIES.map((cat) => (
+              {COMPLAINT_CATEGORIES.map((cat) => (
                 <button
                   type="button"
                   key={cat}
@@ -190,6 +181,7 @@ export default function NewComplaintPage() {
 
             {photoPreview ? (
               <div className="relative inline-block border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={photoPreview}
                   alt="Complaint Preview"

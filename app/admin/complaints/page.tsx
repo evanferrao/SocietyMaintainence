@@ -3,12 +3,11 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getSessionUser } from '@/lib/auth';
 import { prisma } from '@/lib/db';
+import { Prisma } from '@prisma/client';
 import { isOverdue } from '@/lib/overdue';
-import { Role, Status } from '@/lib/types';
+import { Role, Status, COMPLAINT_CATEGORIES } from '@/lib/types';
 import { ComplaintCard } from '@/components/ComplaintCard';
-import { StatusBadge } from '@/components/StatusBadge';
-import { PriorityBadge } from '@/components/PriorityBadge';
-import { Filter, Calendar, FileText, ChevronRight, User as UserIcon } from 'lucide-react';
+import { Filter, Calendar, FileText } from 'lucide-react';
 
 interface AdminComplaintsPageProps {
   searchParams: Promise<{
@@ -19,16 +18,7 @@ interface AdminComplaintsPageProps {
   }>;
 }
 
-const CATEGORIES = [
-  'ALL',
-  'Plumbing',
-  'Electrical',
-  'Cleaning',
-  'Security',
-  'Water',
-  'Parking',
-  'Other',
-];
+const CATEGORIES = ['ALL', ...COMPLAINT_CATEGORIES];
 
 export default async function AdminComplaintsPage({ searchParams }: AdminComplaintsPageProps) {
   const session = await getSessionUser();
@@ -39,7 +29,7 @@ export default async function AdminComplaintsPage({ searchParams }: AdminComplai
 
   const { status, category, dateFrom, dateTo } = await searchParams;
 
-  const where: any = {};
+  const where: Prisma.ComplaintWhereInput = {};
 
   if (status && status !== 'ALL') {
     where.status = status as Status;

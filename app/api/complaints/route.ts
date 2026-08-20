@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
+import { Prisma } from '@prisma/client';
 import { getAuthUserFromRequest } from '@/lib/auth';
 import { isOverdue } from '@/lib/overdue';
 import { Role, Status, Priority } from '@/lib/types';
@@ -18,7 +19,7 @@ export async function GET(request: Request) {
     const dateTo = searchParams.get('dateTo');
 
     // Build where clause
-    const where: any = {};
+    const where: Prisma.ComplaintWhereInput = {};
 
     if (session.role === Role.RESIDENT) {
       where.residentId = session.userId;

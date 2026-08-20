@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { Status, Priority } from '@/lib/types';
@@ -16,7 +16,6 @@ import {
   Image as ImageIcon,
   Save,
   AlertCircle,
-  Clock,
   Sparkles,
 } from 'lucide-react';
 
@@ -55,28 +54,49 @@ export default function AdminComplaintDetailPage() {
   const [selectedPriority, setSelectedPriority] = useState<Priority>(Priority.LOW);
   const [note, setNote] = useState('');
 
-  const fetchComplaint = async () => {
+  const fetchComplaint = useCallback(async () => {
+    if (!id) return;
     try {
-      setLoading(true);
       const res = await fetch(`/api/complaints/${id}`);
-      if (!res.ok) {
-        throw new Error('Failed to load complaint');
-      }
+      if (!res.ok) throw new Error('Failed to load complaint');
       const data = await res.json();
       setComplaint(data.complaint);
       setSelectedStatus(data.complaint.status);
       setSelectedPriority(data.complaint.priority);
-    } catch (err: any) {
-      setError(err.message || 'Error fetching complaint');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Error fetching complaint');
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
 
   useEffect(() => {
-    if (id) {
-      fetchComplaint();
+    let ignore = false;
+    async function loadData() {
+      if (!id) return;
+      try {
+        const res = await fetch(`/api/complaints/${id}`);
+        if (!res.ok) throw new Error('Failed to load complaint');
+        const data = await res.json();
+        if (!ignore) {
+          setComplaint(data.complaint);
+          setSelectedStatus(data.complaint.status);
+          setSelectedPriority(data.complaint.priority);
+        }
+      } catch (err: unknown) {
+        if (!ignore) {
+          setError(err instanceof Error ? err.message : 'Error fetching complaint');
+        }
+      } finally {
+        if (!ignore) {
+          setLoading(false);
+        }
+      }
     }
+    loadData();
+    return () => {
+      ignore = true;
+    };
   }, [id]);
 
   const handleUpdate = async (e: React.FormEvent) => {
@@ -106,8 +126,8 @@ export default function AdminComplaintDetailPage() {
       setNote('');
       await fetchComplaint();
       router.refresh();
-    } catch (err: any) {
-      setError(err.message || 'Update failed');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Update failed');
     } finally {
       setUpdating(false);
     }
@@ -211,6 +231,7 @@ export default function AdminComplaintDetailPage() {
               Attached Photo
             </h2>
             <div className="inline-block rounded-xl overflow-hidden border border-slate-200 shadow-2xs max-w-md">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={complaint.photoUrl}
                 alt="Complaint Attached"

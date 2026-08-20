@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { NoticeCard } from '@/components/NoticeCard';
 import { Bell, PlusCircle, AlertTriangle, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 
@@ -28,22 +28,43 @@ export default function AdminNoticesPage() {
   const [content, setContent] = useState('');
   const [isImportant, setIsImportant] = useState(false);
 
-  const fetchNotices = async () => {
+  const fetchNotices = useCallback(async () => {
     try {
-      setLoading(true);
       const res = await fetch('/api/notices');
       if (!res.ok) throw new Error('Failed to load notices');
       const data = await res.json();
       setNotices(data.notices || []);
-    } catch (err: any) {
-      setError(err.message || 'Error loading notices');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Error loading notices');
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    fetchNotices();
+    let ignore = false;
+    async function loadData() {
+      try {
+        const res = await fetch('/api/notices');
+        if (!res.ok) throw new Error('Failed to load notices');
+        const data = await res.json();
+        if (!ignore) {
+          setNotices(data.notices || []);
+        }
+      } catch (err: unknown) {
+        if (!ignore) {
+          setError(err instanceof Error ? err.message : 'Error loading notices');
+        }
+      } finally {
+        if (!ignore) {
+          setLoading(false);
+        }
+      }
+    }
+    loadData();
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   const handleCreateNotice = async (e: React.FormEvent) => {
@@ -83,8 +104,8 @@ export default function AdminNoticesPage() {
       setContent('');
       setIsImportant(false);
       await fetchNotices();
-    } catch (err: any) {
-      setError(err.message || 'Failed to create notice');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to create notice');
     } finally {
       setSubmitting(false);
     }

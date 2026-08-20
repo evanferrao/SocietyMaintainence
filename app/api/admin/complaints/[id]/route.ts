@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
+import { Prisma } from '@prisma/client';
 import { getAuthUserFromRequest } from '@/lib/auth';
 import { notifyComplaintStatusChange } from '@/lib/email';
 import { Role, Status, Priority } from '@/lib/types';
@@ -40,7 +41,7 @@ export async function PATCH(
 
     // Execute updates in a transaction
     const updatedComplaint = await prisma.$transaction(async (tx) => {
-      const updateData: any = {};
+      const updateData: Prisma.ComplaintUpdateInput = {};
 
       if (isPriorityChanging && Object.values(Priority).includes(priority)) {
         updateData.priority = priority;

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { getSessionUser } from '@/lib/auth';
-import { prisma } from '@/lib/db';
 
 export const metadata: Metadata = {
   title: 'Society Maintenance Tracker',
