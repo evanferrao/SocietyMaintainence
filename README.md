@@ -1,4 +1,4 @@
-# 🏢 Society Maintenance Tracker
+# Society Maintenance Tracker
 
 A simple, complete, full-stack **Society Maintenance Tracker** web application built with Next.js, TypeScript, Tailwind CSS, Prisma, and SQLite / PostgreSQL.
 
@@ -6,7 +6,7 @@ Designed specifically for residential societies, housing complexes, and apartmen
 
 ---
 
-## 🚀 Tech Stack
+## Tech Stack
 
 - **Framework**: Next.js 14+ (App Router with Route Handlers)
 - **Language**: TypeScript
@@ -19,27 +19,27 @@ Designed specifically for residential societies, housing complexes, and apartmen
 
 ---
 
-## ✨ Features
+## Features
 
-### 👤 Resident Role
+### Resident Role
 - **Authentication**: Register with flat/contact info, login, and secure logout.
 - **Raise Complaints**: Submit maintenance requests across predefined categories (*Plumbing, Electrical, Cleaning, Security, Water, Parking, Other*) with description and an optional photo attachment (JPG, PNG, WebP ≤ 5MB).
 - **Track Requests**: View personal complaints with real-time status badges (*Open, In Progress, Resolved*) and priority flags.
 - **Audit Timeline**: View detailed history for every status change, timestamps, admin notes, and assigned personnel.
 - **Community Notices**: View society announcements with high-priority pinned notices displayed at the top.
 
-### 🛡️ Admin / Management Role
+### Admin / Management Role
 - **Centralized Dashboard**: Live counters for Total, Open, In Progress, Resolved, and Overdue complaints with category and status distribution breakdowns.
 - **Complaint Management**: View all resident complaints with multi-parameter filtering (by status, category, and date range).
 - **Overdue Detection**: Dynamically calculates overdue complaints (`status != RESOLVED` older than `OVERDUE_DAYS`) and prioritizes them at the top of the list.
-- **Status & Priority Updating**: Change status (*Open → In Progress → Resolved*), set priority (*Low, Medium, High*), and attach internal/technician notes.
+- **Status & Priority Updating**: Change status (*Open -> In Progress -> Resolved*), set priority (*Low, Medium, High*), and attach internal/technician notes.
 - **Transactional History**: Every status transition automatically creates an immutable `ComplaintHistory` audit record via Prisma transactions.
 - **Email Alerts**: Automatic email notifications sent to residents via Maileroo upon status changes and important notice broadcasts.
 - **Notice Board Management**: Create notices with an "Important" toggle that highlights the notice and notifies all residents.
 
 ---
 
-## 🛠️ Getting Started (Local Setup)
+## Getting Started (Local Setup)
 
 ### 1. Clone & Install Dependencies
 ```bash
@@ -82,18 +82,21 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## 🔑 Default Accounts (Seeded)
+## Demo & Seeded Accounts
 
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Admin** | `admin@example.com` | `admin123` |
-| **Resident** | `resident@example.com` | `resident123` |
+| Role | Name | Email | Password |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin admin` | `admin@example.com` | `admin123` |
+| **Resident (Primary)** | `Aarav Sharma (Flat 101)` | `resident@example.com` | `resident123` |
+| **Resident 2** | `Priya Patel (Flat 104)` | `priya.patel@example.com` | `resident123` |
+| **Resident 3** | `Rohan Verma (Flat 202)` | `rohan.verma@example.com` | `resident123` |
+| **... +12 others** | Indian names (Flats 101-903) | `[name]@example.com` | `resident123` |
 
-*Note: You can also register new resident accounts directly from the UI or use the quick autofill buttons on the login page.*
+*Note: You can use the quick autofill buttons on the login page to immediately sign in as Admin (`admin@example.com`) or Resident (`resident@example.com`).*
 
 ---
 
-## 🗄️ Multi-Database Support (SQLite & PostgreSQL)
+## Multi-Database Support (SQLite & PostgreSQL)
 
 The application includes zero-configuration multi-database switching:
 - **`DATABASE_TYPE`**: `"sqlite"` or `"postgresql"` (or `"postgres"`). Auto-inferred from `DATABASE_URL` if omitted.
@@ -102,7 +105,7 @@ The application includes zero-configuration multi-database switching:
 
 ---
 
-## ⚙️ Environment Variables
+## Environment Variables
 
 | Variable | Description | Default / Example |
 | :--- | :--- | :--- |
@@ -118,7 +121,7 @@ The application includes zero-configuration multi-database switching:
 
 ---
 
-## 📡 API Endpoints
+## API Endpoints
 
 ### Authentication
 - `POST /api/auth/register` - Create resident account
@@ -142,7 +145,7 @@ The application includes zero-configuration multi-database switching:
 
 ---
 
-## 🗄️ Database Schema
+## Database Schema
 
 ```mermaid
 erDiagram
@@ -193,7 +196,7 @@ erDiagram
 
 ---
 
-## ☁️ Deployment Guide (Render / Vercel / Railway)
+## Deployment Guide (Render / Vercel / Railway)
 
 The application is architected to deploy seamlessly without any external storage setup.
 

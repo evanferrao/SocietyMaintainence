@@ -97,7 +97,7 @@ export async function notifyImportantNotice(
   const apiKey = process.env.MAILEROO_API_KEY;
   const fromEmail = process.env.MAILEROO_FROM_EMAIL || 'noreply@cbd323e7128a5e5e.maileroo.org';
   const fromName = process.env.MAILEROO_FROM_NAME || 'Society Maintenance Tracker';
-  const subject = `⚠️ Important Notice: ${noticeTitle}`;
+  const subject = `Important Notice: ${noticeTitle}`;
 
   const html = `
     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px;">
