@@ -2,7 +2,15 @@ import { PrismaClient } from '@prisma/client';
 import { Role, Status, Priority } from '../lib/types';
 import bcrypt from 'bcryptjs';
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({
+  datasources: process.env.DATABASE_URL
+    ? {
+        db: {
+          url: process.env.DATABASE_URL,
+        },
+      }
+    : undefined,
+});
 
 async function main() {
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@example.com';

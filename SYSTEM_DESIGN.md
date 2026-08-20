@@ -4,7 +4,13 @@
 
 The **Society Maintenance Tracker** is a multi-tenant residential management platform engineered to streamline issue resolution, establish complete operational transparency between residents and society management, and prevent SLA violations through automated overdue tracking.
 
-The application follows a modern monolithic architecture leveraging **Next.js (App Router)** for unified server-side rendering, React client components, and API route handlers. The persistence layer utilizes **Prisma ORM** with SQLite for local development and PostgreSQL for production deployments.
+The application follows a modern monolithic architecture leveraging **Next.js (App Router)** for unified server-side rendering, React client components, and API route handlers.
+
+### 1.1 Multi-Database Architecture (SQLite & PostgreSQL)
+The data layer is configured to support both **SQLite** (for zero-setup local dev/testing) and **PostgreSQL** (for hosted environments like Supabase, Neon, AWS RDS, Railway):
+- **Universal Feature Set**: The Prisma schema and all application queries strictly adhere to features and types universally supported across SQLite and PostgreSQL (e.g. CUID primary keys, ISO DateTime timestamps, string-backed status and role representations, atomic transactions, batch insertions).
+- **Environment-Driven Switching**: Controlled via `DATABASE_TYPE` (`sqlite` | `postgresql`) and `DATABASE_URL`.
+- **Automated Synchronization**: A zero-dependency script (`scripts/sync-db.mjs`) automatically aligns Prisma's datasource provider before dev, build, db push, and seed phases.
 
 ```
 [ Resident Client / Admin Client ]

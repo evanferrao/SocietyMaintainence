@@ -54,9 +54,22 @@ Copy the `.env.example` file to create `.env`:
 cp .env.example .env
 ```
 
+Set your preferred database in `.env`:
+- **SQLite (Default / Local)**:
+  ```env
+  DATABASE_TYPE="sqlite"
+  DATABASE_URL="file:./dev.db"
+  ```
+- **PostgreSQL (Supabase / Neon / Cloud Postgres)**:
+  ```env
+  DATABASE_TYPE="postgresql"
+  DATABASE_URL="postgresql://[user]:[password]@[host]:5432/[db]?sslmode=require"
+  ```
+
 ### 3. Initialize Database & Seed
-Run Prisma migrations and seed the initial admin and sample resident accounts:
+Push the schema to your database (SQLite or PostgreSQL) and seed default accounts & sample data:
 ```bash
+npm run db:push
 npm run seed
 ```
 
@@ -80,11 +93,21 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
+## 🗄️ Multi-Database Support (SQLite & PostgreSQL)
+
+The application includes zero-configuration multi-database switching:
+- **`DATABASE_TYPE`**: `"sqlite"` or `"postgresql"` (or `"postgres"`). Auto-inferred from `DATABASE_URL` if omitted.
+- **`DATABASE_URL`**: Connection string (`file:./dev.db` for SQLite or `postgresql://...` for PostgreSQL / Supabase / Neon).
+- Automatic provider synchronization (`scripts/sync-db.mjs`) automatically aligns `prisma/schema.prisma` before `dev`, `build`, `db:push`, or `seed`.
+
+---
+
 ## ⚙️ Environment Variables
 
 | Variable | Description | Default / Example |
 | :--- | :--- | :--- |
-| `DATABASE_URL` | Database connection string | `file:./dev.db` (or PostgreSQL URL) |
+| `DATABASE_TYPE` | Database engine type (`sqlite` or `postgresql`) | `sqlite` |
+| `DATABASE_URL` | Database connection string | `file:./dev.db` or `postgresql://...` |
 | `AUTH_SECRET` | 32+ character key used to sign JWT session cookies | `society_tracker_secret_jwt_key_...` |
 | `OVERDUE_DAYS` | Threshold in days before uncompleted complaints flag as overdue | `3` |
 | `ADMIN_EMAIL` | Email for default seeded admin | `admin@example.com` |

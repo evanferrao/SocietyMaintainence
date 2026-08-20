@@ -3,11 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/sync-db.mjs && next dev",
+    "build": "node scripts/sync-db.mjs && prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "tsx prisma/seed.ts"
+    "db:sync": "node scripts/sync-db.mjs",
+    "db:push": "node scripts/sync-db.mjs && prisma db push",
+    "db:generate": "node scripts/sync-db.mjs && prisma generate",
+    "db:migrate": "node scripts/sync-db.mjs && prisma migrate dev",
+    "seed": "node scripts/sync-db.mjs && tsx prisma/seed.ts",
+    "postinstall": "node scripts/sync-db.mjs && prisma generate"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
