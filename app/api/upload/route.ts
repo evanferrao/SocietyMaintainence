@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getAuthUserFromRequest } from '@/lib/auth';
-import { uploadPhoto } from '@/lib/cloudinary';
+
+const ALLOWED_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+const MAX_BYTES = 5 * 1024 * 1024; // 5MB
 
 export async function POST(request: Request) {
   try {
@@ -16,10 +18,27 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'No photo file provided' }, { status: 400 });
     }
 
-    const photoUrl = await uploadPhoto(file);
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      return NextResponse.json(
+        { error: 'Invalid image type. Only JPG, PNG, and WebP are allowed.' },
+        { status: 400 }
+      );
+    }
+
+    if (file.size > MAX_BYTES) {
+      return NextResponse.json(
+        { error: 'File size exceeds 5MB limit.' },
+        { status: 400 }
+      );
+    }
+
+    const bytes = await file.arrayBuffer();
+    const buffer = Buffer.from(bytes);
+    const photoUrl = `data:${file.type};base64,${buffer.toString('base64')}`;
+
     return NextResponse.json({ photoUrl });
   } catch (error: any) {
     console.error('Photo upload error:', error);
-    return NextResponse.json({ error: error.message || 'Failed to upload photo' }, { status: 500 });
+    return NextResponse.json({ error: error.message || 'Failed to process photo' }, { status: 500 });
   }
 }

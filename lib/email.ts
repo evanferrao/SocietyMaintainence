@@ -5,47 +5,60 @@ export interface EmailPayload {
   text?: string;
 }
 
-export async function sendEmail({ to, subject, html, text }: EmailPayload): Promise<boolean> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM || 'Society Tracker <onboarding@resend.dev>';
+const MAILEROO_API_URL = 'https://smtp.maileroo.com/api/v2/emails';
 
-  // Fallback to console logging if API key is not configured or in dev
+export async function sendEmail({ to, subject, html, text }: EmailPayload): Promise<boolean> {
+  const apiKey = process.env.MAILEROO_API_KEY;
+  const fromEmail = process.env.MAILEROO_FROM_EMAIL || 'noreply@cbd323e7128a5e5e.maileroo.org';
+  const fromName = process.env.MAILEROO_FROM_NAME || 'Society Maintenance Tracker';
+
+  // Fallback to console logging if API key is not configured
   if (!apiKey) {
-    console.log('\n================ [EMAIL NOTIFICATION (DEV LOG)] ================');
+    console.log('\n================ [MAILEROO EMAIL (DEV LOG)] ================');
     console.log(`To:      ${to}`);
-    console.log(`From:    ${from}`);
+    console.log(`From:    ${fromName} <${fromEmail}>`);
     console.log(`Subject: ${subject}`);
     console.log(`Body:    ${text || html.replace(/<[^>]*>?/gm, '')}`);
-    console.log('================================================================\n');
+    console.log('============================================================\n');
     return true;
   }
 
   try {
-    const res = await fetch('https://api.resend.com/emails', {
+    const plainText = text || html.replace(/<[^>]*>?/gm, '');
+
+    const res = await fetch(MAILEROO_API_URL, {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        from,
-        to,
+        from: {
+          address: fromEmail,
+          display_name: fromName,
+        },
+        to: [
+          {
+            address: to,
+          },
+        ],
         subject,
         html,
-        text,
+        plain: plainText,
       }),
     });
 
-    if (!res.ok) {
-      const err = await res.text();
-      console.warn(`[Resend Email Failed] Status ${res.status}: ${err}`);
+    const data = await res.json();
+
+    if (!res.ok || !data.success) {
+      console.warn(`[Maileroo Send Failed] Status ${res.status}:`, data);
       return false;
     }
 
-    console.log(`[Email Sent Successfully] To: ${to} | Subject: ${subject}`);
+    console.log(`[Maileroo Sent] To: ${to} | Subject: ${subject} | Ref: ${data?.data?.reference_id}`);
     return true;
   } catch (error) {
-    console.error('[Email Sending Error]', error);
+    console.error('[Maileroo Sending Error]', error);
     // Never crash caller
     return false;
   }
@@ -81,7 +94,11 @@ export async function notifyImportantNotice(
   noticeTitle: string,
   noticeContent: string
 ) {
+  const apiKey = process.env.MAILEROO_API_KEY;
+  const fromEmail = process.env.MAILEROO_FROM_EMAIL || 'noreply@cbd323e7128a5e5e.maileroo.org';
+  const fromName = process.env.MAILEROO_FROM_NAME || 'Society Maintenance Tracker';
   const subject = `⚠️ Important Notice: ${noticeTitle}`;
+
   const html = `
     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px;">
       <div style="display: inline-block; background: #fee2e2; color: #dc2626; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 12px; margin-bottom: 10px;">IMPORTANT SOCIETY NOTICE</div>
@@ -94,7 +111,45 @@ export async function notifyImportantNotice(
   `;
   const text = `IMPORTANT NOTICE: ${noticeTitle}\n\n${noticeContent}`;
 
-  for (const email of residentEmails) {
-    await sendEmail({ to: email, subject, html, text });
+  if (!apiKey) {
+    console.log('\n================ [MAILEROO BROADCAST (DEV LOG)] ================');
+    console.log(`Recipients: ${residentEmails.join(', ')}`);
+    console.log(`Subject:    ${subject}`);
+    console.log(`Content:    ${noticeContent}`);
+    console.log('=================================================================\n');
+    return true;
+  }
+
+  try {
+    const res = await fetch(MAILEROO_API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        from: {
+          address: fromEmail,
+          display_name: fromName,
+        },
+        to: residentEmails.map((email) => ({ address: email })),
+        subject,
+        html,
+        plain: text,
+      }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok || !data.success) {
+      console.warn('[Maileroo Broadcast Failed]', data);
+      return false;
+    }
+
+    console.log(`[Maileroo Broadcast Sent] To ${residentEmails.length} residents | Ref: ${data?.data?.reference_id}`);
+    return true;
+  } catch (error) {
+    console.error('[Maileroo Broadcast Error]', error);
+    return false;
   }
 }

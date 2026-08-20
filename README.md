@@ -1,6 +1,6 @@
 # 🏢 Society Maintenance Tracker
 
-A simple, complete, full-stack **Society Maintenance Tracker** web application built with Next.js, TypeScript, Tailwind CSS, Prisma, and PostgreSQL.
+A simple, complete, full-stack **Society Maintenance Tracker** web application built with Next.js, TypeScript, Tailwind CSS, Prisma, and SQLite / PostgreSQL.
 
 Designed specifically for residential societies, housing complexes, and apartment associations to manage maintenance requests, record transparent status audit histories, track overdue tasks, and broadcast community notices.
 
@@ -11,11 +11,11 @@ Designed specifically for residential societies, housing complexes, and apartmen
 - **Framework**: Next.js 14+ (App Router with Route Handlers)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS & Lucide Icons
-- **Database**: PostgreSQL
+- **Database**: SQLite (Local Dev) / PostgreSQL (Production)
 - **ORM**: Prisma ORM
 - **Authentication**: Stateless HTTP-Only Cookie with JWT (`jose`) & Password Hashing (`bcryptjs`)
-- **Email Notifications**: Resend API (`lib/email.ts`) with safe dev fallback logging
-- **Photo Storage**: Cloudinary (`lib/cloudinary.ts`) with graceful base64 fallback
+- **Email Notifications**: Maileroo (`maileroo-sdk` / `lib/email.ts`)
+- **Photo Storage**: Direct In-Database Base64 Data URL Encoding (zero external cloud dependencies)
 
 ---
 
@@ -34,7 +34,7 @@ Designed specifically for residential societies, housing complexes, and apartmen
 - **Overdue Detection**: Dynamically calculates overdue complaints (`status != RESOLVED` older than `OVERDUE_DAYS`) and prioritizes them at the top of the list.
 - **Status & Priority Updating**: Change status (*Open → In Progress → Resolved*), set priority (*Low, Medium, High*), and attach internal/technician notes.
 - **Transactional History**: Every status transition automatically creates an immutable `ComplaintHistory` audit record via Prisma transactions.
-- **Email Alerts**: Automatic email notifications sent to residents upon status changes and important notice broadcasts.
+- **Email Alerts**: Automatic email notifications sent to residents via Maileroo upon status changes and important notice broadcasts.
 - **Notice Board Management**: Create notices with an "Important" toggle that highlights the notice and notifies all residents.
 
 ---
@@ -54,12 +54,9 @@ Copy the `.env.example` file to create `.env`:
 cp .env.example .env
 ```
 
-Ensure your PostgreSQL `DATABASE_URL` is configured in `.env`.
-
 ### 3. Initialize Database & Seed
 Run Prisma migrations and seed the initial admin and sample resident accounts:
 ```bash
-npx prisma migrate dev --name init
 npm run seed
 ```
 
@@ -87,16 +84,14 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 | Variable | Description | Default / Example |
 | :--- | :--- | :--- |
-| `DATABASE_URL` | PostgreSQL connection string | `postgresql://user:pass@localhost:5432/society_db` |
+| `DATABASE_URL` | Database connection string | `file:./dev.db` (or PostgreSQL URL) |
 | `AUTH_SECRET` | 32+ character key used to sign JWT session cookies | `society_tracker_secret_jwt_key_...` |
 | `OVERDUE_DAYS` | Threshold in days before uncompleted complaints flag as overdue | `3` |
 | `ADMIN_EMAIL` | Email for default seeded admin | `admin@example.com` |
 | `ADMIN_PASSWORD` | Password for default seeded admin | `admin123` |
-| `RESEND_API_KEY` | *(Optional)* Resend API key for live emails | `re_...` (Logs to console if empty) |
-| `EMAIL_FROM` | Sender email address for notifications | `onboarding@resend.dev` |
-| `CLOUDINARY_CLOUD_NAME` | *(Optional)* Cloudinary cloud name | `demo` (Uses data URL if empty) |
-| `CLOUDINARY_API_KEY` | *(Optional)* Cloudinary API key | `123456789` |
-| `CLOUDINARY_API_SECRET` | *(Optional)* Cloudinary API secret | `secret` |
+| `MAILEROO_API_KEY` | Maileroo API key for live emails | `f8e0a3cf5d7893bf...` |
+| `MAILEROO_FROM_EMAIL` | Maileroo verified sending address | `noreply@cbd323e7128a5e5e.maileroo.org` |
+| `MAILEROO_FROM_NAME` | Sender display name | `Society Maintenance Tracker` |
 
 ---
 
@@ -120,7 +115,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 - `GET  /api/admin/dashboard` - Retrieve aggregated statistics and metrics (Admin only)
 
 ### File Uploads
-- `POST /api/upload` - Upload complaint photo (Cloudinary / Base64 fallback)
+- `POST /api/upload` - Converts uploaded complaint photo into in-database Base64 Data URL
 
 ---
 
@@ -175,43 +170,25 @@ erDiagram
 
 ---
 
-## ☁️ Render Deployment Guide
+## ☁️ Deployment Guide (Render / Vercel / Railway)
 
-The application is architected to deploy as a **single Render Web Service** connected to a **Render PostgreSQL** instance.
+The application is architected to deploy seamlessly without any external storage setup.
 
-### Step 1: Create a PostgreSQL Database on Render
-1. Go to your [Render Dashboard](https://dashboard.render.com/) and click **New +** → **PostgreSQL**.
-2. Name the database (e.g. `society-db`) and select the Free tier.
-3. Once created, copy the **Internal Database URL** (or External URL).
+### Step 1: Push Repository to GitHub
+Push this codebase to your GitHub repository.
 
-### Step 2: Create Web Service on Render
-1. In Render Dashboard, click **New +** → **Web Service**.
-2. Connect your GitHub repository (`main` branch).
-3. Set the following build and start commands:
-   - **Environment**: `Node`
-   - **Build Command**:
-     ```bash
-     npm install && npx prisma generate && npx prisma migrate deploy && npm run build
-     ```
-   - **Start Command**:
-     ```bash
-     npm start
-     ```
+### Step 2: Create Web Service
+1. Create a Web Service on Render / Railway / Vercel.
+2. Set build and start commands:
+   - **Build Command**: `npm install && npx prisma generate && npm run build`
+   - **Start Command**: `npm start`
 
-### Step 3: Configure Environment Variables on Render
-Add the following in the **Environment** tab:
-- `DATABASE_URL`: *(Your Render PostgreSQL connection string)*
-- `AUTH_SECRET`: *(A random 32-character string)*
+### Step 3: Configure Environment Variables
+Add the following in the environment settings:
+- `DATABASE_URL`: `file:./dev.db` (or PostgreSQL connection string)
+- `AUTH_SECRET`: A random 32-character string
 - `OVERDUE_DAYS`: `3`
 - `ADMIN_EMAIL`: `admin@example.com`
 - `ADMIN_PASSWORD`: `admin123`
-- `RESEND_API_KEY`: *(Optional)*
-- `EMAIL_FROM`: `onboarding@resend.dev`
-- `CLOUDINARY_CLOUD_NAME`: *(Optional)*
-- `CLOUDINARY_API_KEY`: *(Optional)*
-- `CLOUDINARY_API_SECRET`: *(Optional)*
-
-### Step 4: Seed Database & Open Application
-1. Trigger deploy.
-2. In the Render Shell tab, run `npm run seed` to seed the admin account.
-3. Open your generated Render URL (e.g., `https://society-maintenance-tracker.onrender.com`).
+- `MAILEROO_API_KEY`: `f8e0a3cf5d7893bf...`
+- `MAILEROO_FROM_EMAIL`: `noreply@cbd323e7128a5e5e.maileroo.org`
