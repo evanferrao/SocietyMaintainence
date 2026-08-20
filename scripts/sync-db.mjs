@@ -83,7 +83,13 @@ const shouldGenerate = process.argv.includes('--generate') || updated;
 if (shouldGenerate) {
   console.log('[Database Sync] Generating Prisma client...');
   try {
-    execSync('npx prisma generate', { cwd: rootDir, stdio: 'inherit' });
+    const binPath = path.join(rootDir, 'node_modules', '.bin');
+    const pathEnv = process.env.PATH ? `${binPath}:${process.env.PATH}` : binPath;
+    execSync('npx prisma generate', {
+      cwd: rootDir,
+      stdio: 'inherit',
+      env: { ...process.env, PATH: pathEnv },
+    });
   } catch (error) {
     console.error('[Database Sync] Failed to run `npx prisma generate`:', error.message);
     process.exit(1);
