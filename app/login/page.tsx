@@ -3,14 +3,16 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Building2, LogIn, AlertCircle, Sparkles } from 'lucide-react';
+import { Building2, LogIn, AlertCircle, Sparkles, RefreshCw, CheckCircle2 } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [seedMsg, setSeedMsg] = useState('');
   const [loading, setLoading] = useState(false);
+  const [isSeeding, setIsSeeding] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,12 +46,38 @@ export default function LoginPage() {
   };
 
   const fillCredentials = (role: 'ADMIN' | 'RESIDENT') => {
+    setError('');
+    setSeedMsg('');
     if (role === 'ADMIN') {
       setEmail('admin@example.com');
       setPassword('admin123');
     } else {
       setEmail('resident@example.com');
       setPassword('resident123');
+    }
+  };
+
+  const handleSeedData = async () => {
+    setError('');
+    setSeedMsg('');
+    setIsSeeding(true);
+
+    try {
+      const res = await fetch('/api/seed', {
+        method: 'POST',
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to seed demo database');
+      }
+
+      setSeedMsg('Demo database reset & seeded with 15 residents, 7 notices, and 9 complaints.');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to seed database');
+    } finally {
+      setIsSeeding(false);
     }
   };
 
@@ -72,6 +100,14 @@ export default function LoginPage() {
           <div className="mb-6 p-4 rounded-lg bg-rose-50 border border-rose-200 flex items-start gap-3 text-rose-700 text-sm">
             <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
             <span>{error}</span>
+          </div>
+        )}
+
+        {/* Seed Success Alert */}
+        {seedMsg && (
+          <div className="mb-6 p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 flex items-start gap-2.5 text-emerald-800 text-xs font-medium">
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
+            <span>{seedMsg}</span>
           </div>
         )}
 
@@ -111,7 +147,7 @@ export default function LoginPage() {
             id="login-submit-btn"
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold rounded-lg shadow-sm transition flex items-center justify-center gap-2 text-sm mt-2"
+            className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold rounded-lg shadow-sm transition flex items-center justify-center gap-2 text-sm mt-2 cursor-pointer"
           >
             <LogIn className="w-4 h-4" />
             {loading ? 'Signing In...' : 'Sign In'}
@@ -126,26 +162,41 @@ export default function LoginPage() {
           </Link>
         </div>
 
-        {/* Quick Demo Credentials helper */}
+        {/* Quick Demo Credentials & Seeder */}
         <div className="mt-8 pt-6 border-t border-slate-100">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            Quick Demo Autofill
+          <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
+            <div className="flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              Quick Demo Controls
+            </div>
+            {isSeeding && <span className="text-[11px] text-emerald-600 animate-pulse font-medium">Seeding database...</span>}
           </div>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button
               type="button"
+              id="login-fill-admin-btn"
               onClick={() => fillCredentials('ADMIN')}
-              className="py-1.5 px-2 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 rounded-md text-xs font-medium transition"
+              className="py-2 px-2 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 rounded-lg text-xs font-medium transition text-center cursor-pointer"
             >
-              Fill Admin Demo
+              Fill Admin
             </button>
             <button
               type="button"
+              id="login-fill-resident-btn"
               onClick={() => fillCredentials('RESIDENT')}
-              className="py-1.5 px-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-md text-xs font-medium transition"
+              className="py-2 px-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg text-xs font-medium transition text-center cursor-pointer"
             >
-              Fill Resident Demo
+              Fill Resident
+            </button>
+            <button
+              type="button"
+              id="login-seed-data-btn"
+              onClick={handleSeedData}
+              disabled={isSeeding}
+              className="py-2 px-2 bg-emerald-50 hover:bg-emerald-100 disabled:opacity-50 text-emerald-700 border border-emerald-200 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1 text-center cursor-pointer"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isSeeding ? 'animate-spin' : ''}`} />
+              {isSeeding ? 'Seeding...' : 'Seed Data'}
             </button>
           </div>
         </div>

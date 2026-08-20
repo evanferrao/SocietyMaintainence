@@ -26,9 +26,17 @@
 # misc
 .DS_Store
 *.pem
+
+# sqlite databases & journals
+*.db
 *.db-journal
 *.db-wal
 *.db-shm
+dev.db
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-wal
+prisma/*.db-shm
 
 # debug
 npm-debug.log*

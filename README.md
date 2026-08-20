@@ -86,7 +86,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 | Role | Name | Email | Password |
 | :--- | :--- | :--- | :--- |
-| **Admin** | `admin admin` | `admin@example.com` | `admin123` |
+| **Admin** | `Evan Ferrao` | `admin@example.com` | `admin123` |
 | **Resident (Primary)** | `Aarav Sharma (Flat 101)` | `resident@example.com` | `resident123` |
 | **Resident 2** | `Priya Patel (Flat 104)` | `priya.patel@example.com` | `resident123` |
 | **Resident 3** | `Rohan Verma (Flat 202)` | `rohan.verma@example.com` | `resident123` |
