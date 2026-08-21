@@ -1,7 +1,15 @@
 import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
+import { ThemeProvider } from '@/components/ThemeProvider';
 import { getSessionUser } from '@/lib/auth';
+
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+});
 
 export const metadata: Metadata = {
   title: 'Society Maintenance Tracker',
@@ -26,15 +34,42 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="en">
-      <body className="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
-        <Navbar user={user} />
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          {children}
-        </main>
-        <footer className="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} SocietyTrack • Society Maintenance Tracker System</p>
-        </footer>
+    <html lang="en" className={`${inter.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var stored = localStorage.getItem('society-theme');
+                  var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                  if (stored === 'dark' || (!stored && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className="bg-[#e8ede9] dark:bg-[#121611] text-[#252923] dark:text-[#e8ede9] min-h-screen flex flex-col antialiased selection:bg-[#8ba079]/30 selection:text-[#252923] dark:selection:text-[#e8ede9]">
+        <ThemeProvider>
+          <Navbar user={user} />
+          <main className="flex-1 max-w-[1240px] w-full mx-auto px-4 sm:px-8 py-8">
+            {children}
+          </main>
+          <footer className="bg-[#ffffff] dark:bg-[#1a201a] border-t border-[#cad5c7] dark:border-[#262f24] py-6 text-center text-[13px] text-[#576353] dark:text-[#9fae9d] transition-colors">
+            <div className="max-w-[1240px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="flex items-center gap-2 font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#8ba079]" />
+                <span>SocietyTrack</span>
+              </div>
+              <p>© {new Date().getFullYear()} Society Maintenance & Operations</p>
+            </div>
+          </footer>
+        </ThemeProvider>
       </body>
     </html>
   );

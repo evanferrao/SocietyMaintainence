@@ -82,31 +82,31 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto my-10">
-      <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+    <div className="max-w-md mx-auto my-8">
+      <div className="bg-[#ffffff] dark:bg-[#1a201a] p-6 sm:p-7 rounded-lg border border-[#cad5c7] dark:border-[#262f24]">
         {/* Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex p-3 bg-blue-50 text-blue-600 rounded-xl mb-3">
-            <Building2 className="w-8 h-8" />
+        <div className="text-center mb-6">
+          <div className="inline-flex p-2.5 bg-[#f0f4f0] dark:bg-[#202720] text-[#8ba079] rounded-[6px] mb-2.5 border border-[#cad5c7]/60 dark:border-[#262f24]">
+            <Building2 className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Welcome Back</h1>
-          <p className="text-sm text-slate-500 mt-1">
-            Sign in to your Society Maintenance account
+          <h1 className="text-2xl font-semibold text-[#252923] dark:text-[#e8ede9] tracking-tight">Sign in to SocietyTrack</h1>
+          <p className="text-sm text-[#576353] dark:text-[#9fae9d] mt-1">
+            Access your society maintenance portal
           </p>
         </div>
 
         {/* Error Alert */}
         {error && (
-          <div className="mb-6 p-4 rounded-lg bg-rose-50 border border-rose-200 flex items-start gap-3 text-rose-700 text-sm">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+          <div className="mb-5 p-3 rounded-[6px] bg-[#fbf0ec] dark:bg-[#302019] text-[#975d44] dark:text-[#c4795c] flex items-start gap-2.5 text-sm">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         {/* Seed Success Alert */}
         {seedMsg && (
-          <div className="mb-6 p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 flex items-start gap-2.5 text-emerald-800 text-xs font-medium">
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
+          <div className="mb-5 p-3 rounded-[6px] bg-[#f0f4f0] dark:bg-[#202720] text-[#252923] dark:text-[#e8ede9] flex items-start gap-2.5 text-sm font-medium">
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#8ba079]" />
             <span>{seedMsg}</span>
           </div>
         )}
@@ -114,8 +114,8 @@ export default function LoginPage() {
         {/* Form */}
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-              Email Address
+            <label className="block text-[13px] font-medium text-[#576353] dark:text-[#9fae9d] mb-1.5">
+              Email address
             </label>
             <input
               id="login-email"
@@ -124,12 +124,12 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="e.g. resident@example.com"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm bg-white"
+              className="w-full px-3.5 py-2.5 rounded-[6px] border border-[#cad5c7] dark:border-[#262f24] text-[#252923] dark:text-[#e8ede9] placeholder:text-[#7d8b7a] dark:placeholder:text-[#6d7b6b] focus:outline-hidden focus:ring-1 focus:ring-[#8ba079] text-sm bg-[#ffffff] dark:bg-[#1a201a]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+            <label className="block text-[13px] font-medium text-[#576353] dark:text-[#9fae9d] mb-1.5">
               Password
             </label>
             <input
@@ -139,7 +139,7 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm bg-white"
+              className="w-full px-3.5 py-2.5 rounded-[6px] border border-[#cad5c7] dark:border-[#262f24] text-[#252923] dark:text-[#e8ede9] placeholder:text-[#7d8b7a] dark:placeholder:text-[#6d7b6b] focus:outline-hidden focus:ring-1 focus:ring-[#8ba079] text-sm bg-[#ffffff] dark:bg-[#1a201a]"
             />
           </div>
 
@@ -147,56 +147,56 @@ export default function LoginPage() {
             id="login-submit-btn"
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold rounded-lg shadow-sm transition flex items-center justify-center gap-2 text-sm mt-2 cursor-pointer"
+            className="w-full py-2.5 px-4 bg-[#8ba079] hover:bg-[#718661] disabled:opacity-50 text-white dark:text-[#121611] font-medium rounded-[6px] transition flex items-center justify-center gap-2 text-sm mt-1 cursor-pointer"
           >
             <LogIn className="w-4 h-4" />
-            {loading ? 'Signing In...' : 'Sign In'}
+            {loading ? 'Signing in...' : 'Sign in'}
           </button>
         </form>
 
         {/* Footer */}
-        <div className="mt-6 text-center text-sm text-slate-500">
+        <div className="mt-5 text-center text-sm text-[#576353] dark:text-[#9fae9d]">
           Don&apos;t have an account?{' '}
-          <Link href="/register" className="font-semibold text-blue-600 hover:underline">
-            Register as Resident
+          <Link href="/register" className="font-medium text-[#8ba079] hover:underline">
+            Register as resident
           </Link>
         </div>
 
         {/* Quick Demo Credentials & Seeder */}
-        <div className="mt-8 pt-6 border-t border-slate-100">
-          <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
+        <div className="mt-6 pt-5 border-t border-[#cad5c7]/60 dark:border-[#262f24]">
+          <div className="flex items-center justify-between text-[13px] font-medium text-[#7d8b7a] dark:text-[#9fae9d] mb-2.5">
             <div className="flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              Quick Demo Controls
+              <Sparkles className="w-3.5 h-3.5 text-[#975d44] dark:text-[#c4795c]" />
+              Quick demo controls
             </div>
-            {isSeeding && <span className="text-[11px] text-emerald-600 animate-pulse font-medium">Seeding database...</span>}
+            {isSeeding && <span className="text-[12px] text-[#8ba079] animate-pulse font-medium">Seeding database...</span>}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button
               type="button"
               id="login-fill-admin-btn"
               onClick={() => fillCredentials('ADMIN')}
-              className="py-2 px-2 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 rounded-lg text-xs font-medium transition text-center cursor-pointer"
+              className="py-1.5 px-2 bg-[#fbf0ec] dark:bg-[#302019] hover:bg-[#fae4db] dark:hover:bg-[#3d271f] text-[#975d44] dark:text-[#c4795c] border border-[#ebd5cc] dark:border-[#4d3326] rounded-[6px] text-xs font-medium transition text-center cursor-pointer"
             >
-              Fill Admin
+              Fill admin
             </button>
             <button
               type="button"
               id="login-fill-resident-btn"
               onClick={() => fillCredentials('RESIDENT')}
-              className="py-2 px-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg text-xs font-medium transition text-center cursor-pointer"
+              className="py-1.5 px-2 bg-[#f0f4f0] dark:bg-[#202720] hover:bg-[#e4ece3] dark:hover:bg-[#2a3229] text-[#576353] dark:text-[#9fae9d] border border-[#cad5c7] dark:border-[#262f24] rounded-[6px] text-xs font-medium transition text-center cursor-pointer"
             >
-              Fill Resident
+              Fill resident
             </button>
             <button
               type="button"
               id="login-seed-data-btn"
               onClick={handleSeedData}
               disabled={isSeeding}
-              className="py-2 px-2 bg-emerald-50 hover:bg-emerald-100 disabled:opacity-50 text-emerald-700 border border-emerald-200 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1 text-center cursor-pointer"
+              className="py-1.5 px-2 bg-[#f0f4f0] dark:bg-[#202720] hover:bg-[#e4ece3] dark:hover:bg-[#2a3229] disabled:opacity-50 text-[#576353] dark:text-[#9fae9d] border border-[#cad5c7] dark:border-[#262f24] rounded-[6px] text-xs font-medium transition flex items-center justify-center gap-1 text-center cursor-pointer"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${isSeeding ? 'animate-spin' : ''}`} />
-              {isSeeding ? 'Seeding...' : 'Seed Data'}
+              <RefreshCw className={`w-3 h-3 ${isSeeding ? 'animate-spin' : ''}`} />
+              {isSeeding ? 'Seeding...' : 'Seed data'}
             </button>
           </div>
         </div>

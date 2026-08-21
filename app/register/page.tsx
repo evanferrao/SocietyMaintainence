@@ -41,23 +41,22 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto my-10">
-      <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+    <div className="max-w-md mx-auto my-8">
+      <div className="bg-[#ffffff] dark:bg-[#1a201a] p-6 sm:p-7 rounded-lg border border-[#cad5c7] dark:border-[#262f24]">
         {/* Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex p-3 bg-blue-50 text-blue-600 rounded-xl mb-3">
-            <Building2 className="w-8 h-8" />
+        <div className="text-center mb-6">
+          <div className="inline-flex p-2.5 bg-[#f0f4f0] dark:bg-[#202720] text-[#8ba079] rounded-[6px] mb-2.5 border border-[#cad5c7]/60 dark:border-[#262f24]">
+            <Building2 className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Resident Sign Up</h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <h1 className="text-2xl font-semibold text-[#252923] dark:text-[#e8ede9] tracking-tight">Resident registration</h1>
+          <p className="text-sm text-[#576353] dark:text-[#9fae9d] mt-1">
             Create an account to submit and track maintenance requests
           </p>
         </div>
 
-        {/* Error Alert */}
         {error && (
-          <div className="mb-6 p-4 rounded-lg bg-rose-50 border border-rose-200 flex items-start gap-3 text-rose-700 text-sm">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+          <div className="mb-5 p-3 rounded-[6px] bg-[#fbf0ec] dark:bg-[#302019] text-[#975d44] dark:text-[#c4795c] flex items-start gap-2.5 text-sm">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
@@ -65,8 +64,8 @@ export default function RegisterPage() {
         {/* Form */}
         <form onSubmit={handleRegister} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-              Full Name / Flat Info
+            <label className="block text-[13px] font-medium text-[#576353] dark:text-[#9fae9d] mb-1.5">
+              Full name & flat number
             </label>
             <input
               id="register-name"
@@ -75,13 +74,13 @@ export default function RegisterPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Alice Smith (Flat 301)"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm bg-white"
+              className="w-full px-3.5 py-2.5 rounded-[6px] border border-[#cad5c7] dark:border-[#262f24] text-[#252923] dark:text-[#e8ede9] placeholder:text-[#7d8b7a] dark:placeholder:text-[#6d7b6b] focus:outline-hidden focus:ring-1 focus:ring-[#8ba079] text-sm bg-[#ffffff] dark:bg-[#1a201a]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-              Email Address
+            <label className="block text-[13px] font-medium text-[#576353] dark:text-[#9fae9d] mb-1.5">
+              Email address
             </label>
             <input
               id="register-email"
@@ -90,12 +89,12 @@ export default function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="e.g. alice@example.com"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm bg-white"
+              className="w-full px-3.5 py-2.5 rounded-[6px] border border-[#cad5c7] dark:border-[#262f24] text-[#252923] dark:text-[#e8ede9] placeholder:text-[#7d8b7a] dark:placeholder:text-[#6d7b6b] focus:outline-hidden focus:ring-1 focus:ring-[#8ba079] text-sm bg-[#ffffff] dark:bg-[#1a201a]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+            <label className="block text-[13px] font-medium text-[#576353] dark:text-[#9fae9d] mb-1.5">
               Password (min 6 characters)
             </label>
             <input
@@ -106,7 +105,7 @@ export default function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm bg-white"
+              className="w-full px-3.5 py-2.5 rounded-[6px] border border-[#cad5c7] dark:border-[#262f24] text-[#252923] dark:text-[#e8ede9] placeholder:text-[#7d8b7a] dark:placeholder:text-[#6d7b6b] focus:outline-hidden focus:ring-1 focus:ring-[#8ba079] text-sm bg-[#ffffff] dark:bg-[#1a201a]"
             />
           </div>
 
@@ -114,18 +113,18 @@ export default function RegisterPage() {
             id="register-submit-btn"
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold rounded-lg shadow-sm transition flex items-center justify-center gap-2 text-sm mt-2"
+            className="w-full py-2.5 px-4 bg-[#8ba079] hover:bg-[#718661] disabled:opacity-50 text-white dark:text-[#121611] font-medium rounded-[6px] transition flex items-center justify-center gap-2 text-sm mt-1 cursor-pointer"
           >
             <UserPlus className="w-4 h-4" />
-            {loading ? 'Creating Account...' : 'Register Account'}
+            {loading ? 'Creating account...' : 'Register account'}
           </button>
         </form>
 
         {/* Footer */}
-        <div className="mt-6 text-center text-sm text-slate-500">
+        <div className="mt-5 text-center text-sm text-[#576353] dark:text-[#9fae9d]">
           Already registered?{' '}
-          <Link href="/login" className="font-semibold text-blue-600 hover:underline">
-            Sign In here
+          <Link href="/login" className="font-medium text-[#8ba079] hover:underline">
+            Sign in here
           </Link>
         </div>
       </div>

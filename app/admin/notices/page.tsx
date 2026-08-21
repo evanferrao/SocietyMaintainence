@@ -114,46 +114,41 @@ export default function AdminNoticesPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
-          <Bell className="w-6 h-6 text-blue-600" />
-          Manage Society Notices
+      <div className="pb-5 border-b border-[#cad5c7] dark:border-[#262f24]">
+        <h1 className="text-[30px] sm:text-[32px] font-semibold text-[#252923] dark:text-[#e8ede9] tracking-tight leading-tight flex items-center gap-2.5">
+          <Bell className="w-6 h-6 text-[#8ba079]" />
+          Manage society notices
         </h1>
-        <p className="text-sm text-slate-500 mt-1">
+        <p className="text-sm sm:text-[15px] text-[#576353] dark:text-[#9fae9d] mt-1">
           Publish announcements to the community board and broadcast important alerts to residents.
         </p>
       </div>
 
-      {/* Create Notice Form Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="border-b border-slate-100 pb-4">
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <PlusCircle className="w-5 h-5 text-blue-600" />
-            Publish New Notice
-          </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Notices appear immediately on all resident notice boards.
-          </p>
-        </div>
+      {/* Create Notice Form */}
+      <div className="bg-[#ffffff] dark:bg-[#1a201a] rounded-lg border border-[#cad5c7] dark:border-[#262f24] p-5 sm:p-6 space-y-4">
+        <h2 className="text-base font-semibold text-[#252923] dark:text-[#e8ede9] flex items-center gap-2 border-b border-[#cad5c7]/60 dark:border-[#262f24] pb-3">
+          <PlusCircle className="w-4 h-4 text-[#8ba079]" />
+          Publish new notice
+        </h2>
 
         {error && (
-          <div className="p-4 rounded-lg bg-rose-50 border border-rose-200 flex items-start gap-3 text-rose-700 text-sm">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+          <div className="p-3 rounded-[6px] bg-[#fbf0ec] dark:bg-[#302019] text-[#975d44] dark:text-[#c4795c] flex items-start gap-2 text-sm">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="p-4 rounded-lg bg-emerald-50 border border-emerald-200 flex items-start gap-3 text-emerald-700 text-sm">
-            <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
+          <div className="p-3 rounded-[6px] bg-[#f0f4f0] dark:bg-[#202720] text-[#252923] dark:text-[#e8ede9] flex items-start gap-2 text-sm">
+            <CheckCircle2 className="w-4 h-4 text-[#8ba079] shrink-0 mt-0.5" />
             <span>{successMsg}</span>
           </div>
         )}
 
         <form onSubmit={handleCreateNotice} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-              Notice Title <span className="text-rose-500">*</span>
+            <label className="block text-[13px] font-medium text-[#576353] dark:text-[#9fae9d] mb-1.5">
+              Notice title <span className="text-[#975d44] dark:text-[#c4795c]">*</span>
             </label>
             <input
               id="notice-title-input"
@@ -161,41 +156,42 @@ export default function AdminNoticesPage() {
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Water Tank Cleaning & Supply Interruption"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 placeholder:text-slate-400 text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+              placeholder="e.g. Water tank cleaning and supply interruption"
+              className="w-full px-3 py-2 rounded-[6px] border border-[#cad5c7] dark:border-[#262f24] text-[#252923] dark:text-[#e8ede9] placeholder:text-[#7d8b7a] dark:placeholder:text-[#6d7b6b] text-sm bg-[#ffffff] dark:bg-[#1a201a] focus:ring-1 focus:ring-[#8ba079] focus:outline-hidden"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-              Notice Content <span className="text-rose-500">*</span>
+            <label className="block text-[13px] font-medium text-[#576353] dark:text-[#9fae9d] mb-1.5">
+              Notice content <span className="text-[#975d44] dark:text-[#c4795c]">*</span>
             </label>
             <textarea
               id="notice-content-input"
-              rows={4}
+              rows={3}
               required
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              placeholder="Provide detailed information regarding timing, impacted wings, or precautionary instructions..."
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 placeholder:text-slate-400 text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+              placeholder="Provide detailed information regarding timing, impacted wings, or instructions..."
+              className="w-full px-3 py-2 rounded-[6px] border border-[#cad5c7] dark:border-[#262f24] text-[#252923] dark:text-[#e8ede9] placeholder:text-[#7d8b7a] dark:placeholder:text-[#6d7b6b] text-sm bg-[#ffffff] dark:bg-[#1a201a] focus:ring-1 focus:ring-[#8ba079] focus:outline-hidden"
             />
           </div>
 
-          {/* Important Checkbox */}
-          <div className="bg-amber-50/50 border border-amber-200/80 p-4 rounded-xl flex items-start gap-3">
+          {/* Important Checkbox (Inline, no nested card) */}
+          <div className="flex items-start gap-2.5 pt-1">
             <input
               id="notice-important-checkbox"
               type="checkbox"
               checked={isImportant}
               onChange={(e) => setIsImportant(e.target.checked)}
-              className="w-4 h-4 mt-0.5 rounded border-amber-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+              className="w-4 h-4 mt-0.5 rounded border-[#cad5c7] text-[#975d44] focus:ring-[#975d44] cursor-pointer accent-[#975d44]"
             />
-            <label htmlFor="notice-important-checkbox" className="text-xs text-slate-700 cursor-pointer">
-              <span className="font-bold text-amber-900 block mb-0.5 flex items-center gap-1">
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-600 inline" />
-                Mark as Important
+            <label htmlFor="notice-important-checkbox" className="text-[13px] text-[#576353] dark:text-[#9fae9d] cursor-pointer">
+              <span className="font-semibold text-[#975d44] dark:text-[#c4795c]">
+                Mark as important
               </span>
-              Pins this notice at the very top of the board and sends an email notification to all registered residents.
+              <span className="text-[13px] text-[#7d8b7a] dark:text-[#6d7b6b] block mt-0.5">
+                Pins notice at the top and broadcasts notification to all residents.
+              </span>
             </label>
           </div>
 
@@ -204,26 +200,28 @@ export default function AdminNoticesPage() {
               id="publish-notice-btn"
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold text-sm rounded-lg shadow-sm transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#8ba079] hover:bg-[#718661] disabled:opacity-50 text-white dark:text-[#121611] font-medium text-sm rounded-[6px] transition cursor-pointer"
             >
-              <Send className="w-4 h-4" />
-              {submitting ? 'Publishing...' : 'Publish Notice'}
+              <Send className="w-3.5 h-3.5" />
+              {submitting ? 'Publishing...' : 'Publish notice'}
             </button>
           </div>
         </form>
       </div>
 
       {/* Published Notices List */}
-      <div className="space-y-4">
+      <div className="space-y-3.5">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-slate-900">Published Notices ({notices.length})</h2>
-          <span className="text-xs text-slate-500">Important notices are displayed first</span>
+          <h2 className="text-lg sm:text-[20px] font-semibold text-[#252923] dark:text-[#e8ede9]">
+            Published notices ({notices.length})
+          </h2>
+          <span className="text-[13px] text-[#7d8b7a] dark:text-[#6d7b6b]">Important notices are pinned first</span>
         </div>
 
         {loading ? (
-          <div className="py-8 text-center text-xs text-slate-500">Loading notices...</div>
+          <div className="py-8 text-center text-sm text-[#576353] dark:text-[#9fae9d]">Loading notices...</div>
         ) : notices.length === 0 ? (
-          <div className="bg-white rounded-xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-500">
+          <div className="bg-[#ffffff] dark:bg-[#1a201a] rounded-lg border border-[#cad5c7] dark:border-[#262f24] p-8 text-center text-sm text-[#576353] dark:text-[#9fae9d]">
             No notices published yet.
           </div>
         ) : (

@@ -3,16 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/sync-db.mjs && node scripts/auto-seed.mjs && npx next dev",
-    "build": "node scripts/sync-db.mjs && npx prisma db push --accept-data-loss && npx next build",
-    "start": "node scripts/sync-db.mjs && npx prisma db push --accept-data-loss && node scripts/auto-seed.mjs && npx next start",
-    "lint": "npx eslint",
+    "dev": "node scripts/sync-db.mjs && node scripts/auto-seed.mjs && npx --yes next dev",
+    "build": "node scripts/sync-db.mjs && npx --yes prisma db push --accept-data-loss && npx --yes next build",
+    "start": "node scripts/sync-db.mjs && npx --yes prisma db push --accept-data-loss && node scripts/auto-seed.mjs && npx --yes next start",
+    "lint": "npx --yes eslint",
     "db:sync": "node scripts/sync-db.mjs",
-    "db:push": "node scripts/sync-db.mjs && npx prisma db push",
-    "db:generate": "node scripts/sync-db.mjs && npx prisma generate",
-    "db:migrate": "node scripts/sync-db.mjs && npx prisma migrate dev",
-    "seed": "node scripts/sync-db.mjs && npx tsx prisma/seed.ts",
-    "postinstall": "node scripts/sync-db.mjs && npx prisma generate"
+    "db:push": "node scripts/sync-db.mjs && npx --yes prisma db push",
+    "db:generate": "node scripts/sync-db.mjs && npx --yes prisma generate",
+    "db:migrate": "node scripts/sync-db.mjs && npx --yes prisma migrate dev",
+    "seed": "node scripts/sync-db.mjs && npx --yes tsx prisma/seed.ts",
+    "postinstall": "node scripts/sync-db.mjs && npx --yes prisma generate"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

@@ -5,10 +5,32 @@ import { getSessionUser } from '@/lib/auth';
 import { prisma } from '@/lib/db';
 import { isOverdue } from '@/lib/overdue';
 import { Role, Status } from '@/lib/types';
-import { StatsCard } from '@/components/StatsCard';
-import { ComplaintCard } from '@/components/ComplaintCard';
-import { NoticeCard } from '@/components/NoticeCard';
-import { PlusCircle, FileText, AlertCircle, Clock, CheckCircle2, Bell, ArrowRight } from 'lucide-react';
+import { StatusBadge } from '@/components/StatusBadge';
+import { PriorityBadge } from '@/components/PriorityBadge';
+import { PlusCircle, ArrowRight } from 'lucide-react';
+
+function formatAge(dateInput: Date | string): string {
+  const date = new Date(dateInput);
+  const now = new Date();
+  const diffMs = Math.max(0, now.getTime() - date.getTime());
+  const diffSec = Math.floor(diffMs / 1000);
+  const diffMin = Math.floor(diffSec / 60);
+  const diffHour = Math.floor(diffMin / 60);
+  const diffDay = Math.floor(diffHour / 24);
+
+  if (diffDay > 0) return `${diffDay}d ago`;
+  if (diffHour > 0) return `${diffHour}h ago`;
+  if (diffMin > 0) return `${diffMin}m ago`;
+  return 'Just now';
+}
+
+function formatDate(dateInput: Date | string): string {
+  return new Date(dateInput).toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
 
 export default async function ResidentDashboardPage() {
   const session = await getSessionUser();
@@ -32,156 +54,231 @@ export default async function ResidentDashboardPage() {
     }),
     prisma.notice.findMany({
       include: {
-        author: { select: { name: true, email: true } },
+        author: { select: { name: true } },
       },
       orderBy: [{ isImportant: 'desc' }, { createdAt: 'desc' }],
-      take: 3,
+      take: 4,
     }),
   ]);
 
   const totalComplaints = complaints.length;
-  const openComplaints = complaints.filter((c) => c.status === Status.OPEN).length;
-  const inProgressComplaints = complaints.filter((c) => c.status === Status.IN_PROGRESS).length;
-  const resolvedComplaints = complaints.filter((c) => c.status === Status.RESOLVED).length;
+  let openComplaints = 0;
+  let inProgressComplaints = 0;
+  let resolvedComplaints = 0;
+  let overdueComplaints = 0;
 
-  const complaintsWithOverdue = complaints.map((c) => ({
-    ...c,
-    isOverdue: isOverdue(c),
-  }));
+  const complaintsWithOverdue = complaints.map((c) => {
+    const overdue = isOverdue(c);
+    if (c.status === Status.OPEN) openComplaints++;
+    else if (c.status === Status.IN_PROGRESS) inProgressComplaints++;
+    else if (c.status === Status.RESOLVED) resolvedComplaints++;
+    if (overdue) overdueComplaints++;
 
-  const recentComplaints = complaintsWithOverdue.slice(0, 4);
+    return {
+      ...c,
+      isOverdue: overdue,
+    };
+  });
 
   return (
     <div className="space-y-8">
-      {/* Welcome Banner */}
-      <div className="bg-linear-to-r from-blue-600 to-indigo-700 rounded-2xl p-6 sm:p-8 text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      {/* 1. Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-[#cad5c7] dark:border-[#262f24]">
         <div>
-          <span className="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-semibold uppercase tracking-wider mb-2">
-            Resident Portal
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Welcome back, {session.name}!
+          <h1 className="text-[30px] sm:text-[32px] font-semibold text-[#252923] dark:text-[#e8ede9] tracking-tight leading-tight">
+            Welcome, {session.name}
           </h1>
-          <p className="text-blue-100 text-sm mt-1 max-w-xl">
-            Track your society maintenance requests, monitor status updates, and stay updated with community notices.
+          <p className="text-sm sm:text-[15px] text-[#576353] dark:text-[#9fae9d] mt-1">
+            Track your maintenance requests and view society notices
           </p>
         </div>
-
-        <Link
-          href="/complaints/new"
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-blue-700 font-bold text-sm shadow-md hover:bg-blue-50 transition shrink-0"
-        >
-          <PlusCircle className="w-5 h-5 text-blue-600" />
-          Raise New Complaint
-        </Link>
+        <div className="flex items-center gap-2.5">
+          <Link
+            href="/complaints/new"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-[#8ba079] hover:bg-[#718661] text-white dark:text-[#121611] font-medium text-sm transition"
+          >
+            <PlusCircle className="w-4 h-4" />
+            New complaint
+          </Link>
+        </div>
       </div>
 
-      {/* Metric Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatsCard
-          title="Total Complaints"
-          value={totalComplaints}
-          icon={FileText}
-          color="slate"
-        />
-        <StatsCard
-          title="Open"
-          value={openComplaints}
-          icon={AlertCircle}
-          color="blue"
-        />
-        <StatsCard
-          title="In Progress"
-          value={inProgressComplaints}
-          icon={Clock}
-          color="amber"
-        />
-        <StatsCard
-          title="Resolved"
-          value={resolvedComplaints}
-          icon={CheckCircle2}
-          color="emerald"
-        />
-      </div>
-
-      {/* Main Grid: Recent Complaints & Notices */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left 2 Cols: Recent Complaints */}
-        <div className="lg:col-span-2 space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-bold text-slate-900">Your Recent Complaints</h2>
-              <p className="text-xs text-slate-500">Track and view status updates</p>
-            </div>
-            {totalComplaints > 0 && (
-              <Link
-                href="/complaints"
-                className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1"
-              >
-                View all ({totalComplaints}) <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+      {/* 2. Compact Statistics Strip (shown when resident has complaints) */}
+      {totalComplaints > 0 && (
+        <section>
+          <div className="py-2.5 px-4 bg-[#ffffff]/60 dark:bg-[#1a201a]/60 rounded-[6px] flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#576353] dark:text-[#9fae9d]">
+            <span className="inline-flex items-center gap-1.5">
+              <strong className="text-[15px] font-semibold text-[#252923] dark:text-[#e8ede9]">{totalComplaints}</strong>
+              <span className="text-[13px]">Total</span>
+            </span>
+            <span className="text-[#cad5c7] dark:text-[#262f24]" aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <strong className="text-[15px] font-semibold text-[#252923] dark:text-[#e8ede9]">{openComplaints}</strong>
+              <span className="text-[13px]">Open</span>
+            </span>
+            <span className="text-[#cad5c7] dark:text-[#262f24]" aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <strong className="text-[15px] font-semibold text-[#252923] dark:text-[#e8ede9]">{inProgressComplaints}</strong>
+              <span className="text-[13px]">In progress</span>
+            </span>
+            <span className="text-[#cad5c7] dark:text-[#262f24]" aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <strong className="text-[15px] font-semibold text-[#252923] dark:text-[#e8ede9]">{resolvedComplaints}</strong>
+              <span className="text-[13px]">Resolved</span>
+            </span>
+            {overdueComplaints > 0 && (
+              <>
+                <span className="text-[#cad5c7] dark:text-[#262f24]" aria-hidden="true">·</span>
+                <span className="inline-flex items-center gap-1.5 text-[#975d44] dark:text-[#c4795c]">
+                  <strong className="text-[15px] font-semibold">{overdueComplaints}</strong>
+                  <span className="text-[13px]">Overdue</span>
+                </span>
+              </>
             )}
           </div>
+        </section>
+      )}
 
-          {recentComplaints.length === 0 ? (
-            <div className="bg-white rounded-xl border border-dashed border-slate-300 p-8 text-center space-y-3">
-              <FileText className="w-10 h-10 text-slate-300 mx-auto" />
-              <h3 className="font-semibold text-slate-700 text-sm">No complaints submitted yet</h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                Need something repaired or resolved in the society? Submit your first request below.
-              </p>
-              <Link
-                href="/complaints/new"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition"
-              >
-                <PlusCircle className="w-4 h-4" />
-                Submit Request
-              </Link>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {recentComplaints.map((complaint) => (
-                <ComplaintCard
-                  key={complaint.id}
-                  complaint={complaint}
-                  hrefPrefix="/complaints"
-                />
-              ))}
-            </div>
+      {/* 3. My Complaints (Primary Section) */}
+      <section className="space-y-3.5">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <h2 className="text-lg sm:text-[20px] font-semibold text-[#252923] dark:text-[#e8ede9]">
+              My complaints
+            </h2>
+            {totalComplaints > 0 && (
+              <span className="text-[13px] text-[#7d8b7a] dark:text-[#6d7b6b]">
+                ({totalComplaints})
+              </span>
+            )}
+          </div>
+          {totalComplaints > 0 && (
+            <Link
+              href="/complaints"
+              className="text-sm font-medium text-[#8ba079] hover:underline flex items-center gap-1"
+            >
+              All complaints <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           )}
         </div>
 
-        {/* Right 1 Col: Latest Notices */}
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                <Bell className="w-4 h-4 text-blue-600" />
-                Society Notices
-              </h2>
-              <p className="text-xs text-slate-500">Updates from management</p>
-            </div>
+        {complaintsWithOverdue.length === 0 ? (
+          <div className="py-8 px-4 bg-[#ffffff] dark:bg-[#1a201a] border border-[#cad5c7] dark:border-[#262f24] rounded-lg text-sm text-[#576353] dark:text-[#9fae9d] text-center space-y-3">
+            <p>You have not submitted any maintenance complaints yet.</p>
             <Link
-              href="/notices"
-              className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1"
+              href="/complaints/new"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#8ba079] hover:bg-[#718661] text-white dark:text-[#121611] font-medium text-sm rounded-[6px] transition"
             >
-              All notices <ArrowRight className="w-3.5 h-3.5" />
+              <PlusCircle className="w-4 h-4" />
+              Submit request
             </Link>
           </div>
+        ) : (
+          <div className="bg-[#ffffff] dark:bg-[#1a201a] border border-[#cad5c7] dark:border-[#262f24] rounded-lg overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-[#cad5c7] dark:border-[#262f24] bg-[#f0f4f0] dark:bg-[#202720] text-[#576353] dark:text-[#9fae9d] text-[13px] font-medium">
+                    <th className="py-3 px-4 font-medium">Complaint</th>
+                    <th className="py-3 px-4 font-medium">Category</th>
+                    <th className="py-3 px-4 font-medium">Priority</th>
+                    <th className="py-3 px-4 font-medium">Status</th>
+                    <th className="py-3 px-4 font-medium">Age</th>
+                    <th className="py-3 px-4 font-medium text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#cad5c7] dark:divide-[#262f24]">
+                  {complaintsWithOverdue.slice(0, 6).map((c) => (
+                    <tr
+                      key={c.id}
+                      className={`hover:bg-[#f7faf7] dark:hover:bg-[#202720] transition-colors ${
+                        c.isOverdue
+                          ? 'bg-[#fbf0ec]/25 dark:bg-[#302019]/25 border-l-2 border-l-[#975d44]'
+                          : ''
+                      }`}
+                    >
+                      <td className="py-3.5 px-4 max-w-xs sm:max-w-md">
+                        <div className="text-[15px] font-semibold text-[#252923] dark:text-[#e8ede9] leading-snug truncate">
+                          {c.description}
+                        </div>
+                        <div className="text-[13px] text-[#7d8b7a] dark:text-[#6d7b6b] mt-1">
+                          {c._count?.history ? `${c._count.history} updates` : 'Submitted'}
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-4 text-[#576353] dark:text-[#9fae9d] whitespace-nowrap text-[14px]">
+                        {c.category}
+                      </td>
+                      <td className="py-3.5 px-4 whitespace-nowrap">
+                        <PriorityBadge priority={c.priority} />
+                      </td>
+                      <td className="py-3.5 px-4 whitespace-nowrap">
+                        <StatusBadge status={c.status} isOverdue={c.isOverdue} />
+                      </td>
+                      <td className="py-3.5 px-4 text-[#7d8b7a] dark:text-[#6d7b6b] whitespace-nowrap text-[13px]">
+                        {formatAge(c.createdAt)}
+                      </td>
+                      <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                        <Link
+                          href={`/complaints/${c.id}`}
+                          className="inline-flex items-center gap-0.5 text-sm font-medium text-[#8ba079] hover:underline"
+                        >
+                          View <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </section>
 
-          {notices.length === 0 ? (
-            <div className="bg-white rounded-xl border border-slate-200 p-6 text-center text-xs text-slate-500">
-              No notices published right now.
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {notices.map((notice) => (
-                <NoticeCard key={notice.id} notice={notice} />
-              ))}
-            </div>
-          )}
+      {/* 4. Society Notices (Compact Preview) */}
+      <section className="space-y-3.5">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg sm:text-[20px] font-semibold text-[#252923] dark:text-[#e8ede9]">
+            Society notices
+          </h2>
+          <Link
+            href="/notices"
+            className="text-sm font-medium text-[#8ba079] hover:underline flex items-center gap-1"
+          >
+            Notice board ({notices.length}) <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
-      </div>
+
+        {notices.length === 0 ? (
+          <div className="py-4 px-4 bg-[#ffffff] dark:bg-[#1a201a] border border-[#cad5c7] dark:border-[#262f24] rounded-lg text-sm text-[#576353] dark:text-[#9fae9d]">
+            No notices published right now.
+          </div>
+        ) : (
+          <div className="bg-[#ffffff] dark:bg-[#1a201a] border border-[#cad5c7] dark:border-[#262f24] rounded-lg divide-y divide-[#cad5c7] dark:divide-[#262f24]">
+            {notices.map((n) => (
+              <div key={n.id} className="p-4 hover:bg-[#f7faf7] dark:hover:bg-[#202720] transition-colors flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div className="space-y-1 max-w-3xl">
+                  <div className="flex items-center gap-2">
+                    {n.isImportant && (
+                      <span className="px-1.5 py-0.2 rounded-[4px] text-[11px] font-semibold uppercase tracking-wider bg-[#fbf0ec] dark:bg-[#302019] text-[#975d44] dark:text-[#c4795c]">
+                        Important
+                      </span>
+                    )}
+                    <h3 className="text-[15px] font-semibold text-[#252923] dark:text-[#e8ede9]">
+                      {n.title}
+                    </h3>
+                  </div>
+                  <p className="text-sm text-[#576353] dark:text-[#9fae9d] line-clamp-1">
+                    {n.content}
+                  </p>
+                </div>
+                <div className="text-[13px] text-[#7d8b7a] dark:text-[#6d7b6b] shrink-0">
+                  {formatDate(n.createdAt)}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

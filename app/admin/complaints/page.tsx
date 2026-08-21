@@ -65,7 +65,7 @@ export default async function AdminComplaintsPage({ searchParams }: AdminComplai
     isOverdue: isOverdue(c),
   }));
 
-  // Sort overdue complaints to the top as required by #6
+  // Sort overdue complaints to the top
   complaints.sort((a, b) => {
     if (a.isOverdue && !b.isOverdue) return -1;
     if (!a.isOverdue && b.isOverdue) return 1;
@@ -73,112 +73,109 @@ export default async function AdminComplaintsPage({ searchParams }: AdminComplai
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-extrabold text-slate-900">Manage Society Complaints</h1>
-        <p className="text-sm text-slate-500 mt-1">
+      <div className="pb-5 border-b border-[#cad5c7] dark:border-[#262f24]">
+        <h1 className="text-[30px] sm:text-[32px] font-semibold text-[#252923] dark:text-[#e8ede9] tracking-tight leading-tight">
+          Manage society complaints
+        </h1>
+        <p className="text-sm sm:text-[15px] text-[#576353] dark:text-[#9fae9d] mt-1">
           Review, prioritize, and update status with audit history. Overdue complaints appear at the top.
         </p>
       </div>
 
       {/* Filter Card */}
-      <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs space-y-4">
-        <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider">
-          <Filter className="w-3.5 h-3.5" />
-          Filter & Search Complaints
-        </div>
-
+      <div className="bg-[#ffffff] dark:bg-[#1a201a] p-4 sm:p-5 rounded-lg border border-[#cad5c7] dark:border-[#262f24] space-y-3 text-[13px]">
         {/* Status Filter */}
-        <div className="flex flex-wrap gap-2 items-center">
-          <span className="text-xs font-medium text-slate-500 mr-1">Status:</span>
-          {['ALL', 'OPEN', 'IN_PROGRESS', 'RESOLVED'].map((st) => {
-            const isActive = (status || 'ALL') === st;
-            const queryParams = new URLSearchParams();
-            if (st !== 'ALL') queryParams.set('status', st);
-            if (category && category !== 'ALL') queryParams.set('category', category);
-            if (dateFrom) queryParams.set('dateFrom', dateFrom);
-            if (dateTo) queryParams.set('dateTo', dateTo);
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[#7d8b7a] dark:text-[#6d7b6b] font-medium w-16 shrink-0">Status:</span>
+          <div className="inline-flex rounded-[6px] bg-[#f0f4f0] dark:bg-[#202720] p-0.5">
+            {['ALL', 'OPEN', 'IN_PROGRESS', 'RESOLVED'].map((st) => {
+              const isActive = (status || 'ALL') === st;
+              const queryParams = new URLSearchParams();
+              if (st !== 'ALL') queryParams.set('status', st);
+              if (category && category !== 'ALL') queryParams.set('category', category);
+              if (dateFrom) queryParams.set('dateFrom', dateFrom);
+              if (dateTo) queryParams.set('dateTo', dateTo);
 
-            return (
-              <Link
-                key={st}
-                href={`/admin/complaints?${queryParams.toString()}`}
-                className={`px-3 py-1 rounded-full text-xs font-medium border transition ${
-                  isActive
-                    ? 'bg-blue-600 text-white border-blue-600'
-                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                }`}
-              >
-                {st === 'ALL' ? 'All Statuses' : st.replace('_', ' ')}
-              </Link>
-            );
-          })}
+              return (
+                <Link
+                  key={st}
+                  href={`/admin/complaints?${queryParams.toString()}`}
+                  className={`px-3 py-1 rounded-[4px] text-[13px] font-medium transition ${
+                    isActive
+                      ? 'bg-[#ffffff] dark:bg-[#1a201a] text-[#252923] dark:text-[#e8ede9] font-semibold shadow-2xs'
+                      : 'text-[#576353] dark:text-[#9fae9d] hover:text-[#252923] dark:hover:text-[#e8ede9]'
+                  }`}
+                >
+                  {st === 'ALL' ? 'All statuses' : st === 'IN_PROGRESS' ? 'In progress' : st === 'OPEN' ? 'Open' : 'Resolved'}
+                </Link>
+              );
+            })}
+          </div>
         </div>
 
         {/* Category Filter */}
-        <div className="flex flex-wrap gap-2 items-center pt-2 border-t border-slate-100">
-          <span className="text-xs font-medium text-slate-500 mr-1">Category:</span>
-          {CATEGORIES.map((cat) => {
-            const isActive = (category || 'ALL') === cat;
-            const queryParams = new URLSearchParams();
-            if (status && status !== 'ALL') queryParams.set('status', status);
-            if (cat !== 'ALL') queryParams.set('category', cat);
-            if (dateFrom) queryParams.set('dateFrom', dateFrom);
-            if (dateTo) queryParams.set('dateTo', dateTo);
+        <div className="flex flex-wrap items-center gap-2 pt-2.5 border-t border-[#cad5c7]/60 dark:border-[#262f24]">
+          <span className="text-[#7d8b7a] dark:text-[#6d7b6b] font-medium w-16 shrink-0">Category:</span>
+          <div className="inline-flex flex-wrap rounded-[6px] bg-[#f0f4f0] dark:bg-[#202720] p-0.5 gap-0.5">
+            {CATEGORIES.map((cat) => {
+              const isActive = (category || 'ALL') === cat;
+              const queryParams = new URLSearchParams();
+              if (status && status !== 'ALL') queryParams.set('status', status);
+              if (cat !== 'ALL') queryParams.set('category', cat);
+              if (dateFrom) queryParams.set('dateFrom', dateFrom);
+              if (dateTo) queryParams.set('dateTo', dateTo);
 
-            return (
-              <Link
-                key={cat}
-                href={`/admin/complaints?${queryParams.toString()}`}
-                className={`px-3 py-1 rounded-full text-xs font-medium border transition ${
-                  isActive
-                    ? 'bg-slate-900 text-white border-slate-900'
-                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                }`}
-              >
-                {cat === 'ALL' ? 'All Categories' : cat}
-              </Link>
-            );
-          })}
+              return (
+                <Link
+                  key={cat}
+                  href={`/admin/complaints?${queryParams.toString()}`}
+                  className={`px-2.5 py-0.5 rounded-[4px] text-[13px] font-medium transition ${
+                    isActive
+                      ? 'bg-[#ffffff] dark:bg-[#1a201a] text-[#252923] dark:text-[#e8ede9] font-semibold shadow-2xs'
+                      : 'text-[#576353] dark:text-[#9fae9d] hover:text-[#252923] dark:hover:text-[#e8ede9]'
+                  }`}
+                >
+                  {cat === 'ALL' ? 'All' : cat}
+                </Link>
+              );
+            })}
+          </div>
         </div>
 
         {/* Date Filter Form */}
-        <form method="GET" action="/admin/complaints" className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-3">
+        <form method="GET" action="/admin/complaints" className="flex flex-wrap items-center gap-2 pt-2.5 border-t border-[#cad5c7]/60 dark:border-[#262f24]">
           {status && status !== 'ALL' && <input type="hidden" name="status" value={status} />}
           {category && category !== 'ALL' && <input type="hidden" name="category" value={category} />}
 
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-            <Calendar className="w-3.5 h-3.5 text-slate-400" />
-            <span>Date Range:</span>
-          </div>
-
-          <div className="flex items-center gap-2">
+          <span className="text-[#7d8b7a] dark:text-[#6d7b6b] font-medium w-16 shrink-0">Dates:</span>
+          <div className="flex items-center gap-2 flex-wrap">
             <input
               type="date"
               name="dateFrom"
               defaultValue={dateFrom || ''}
-              className="px-2.5 py-1 text-xs border border-slate-300 rounded-md bg-white text-slate-800"
+              className="px-2.5 py-1 text-[13px] border border-[#cad5c7] dark:border-[#262f24] rounded-[4px] bg-[#ffffff] dark:bg-[#1a201a] text-[#252923] dark:text-[#e8ede9]"
             />
-            <span className="text-xs text-slate-400">to</span>
+            <span className="text-[13px] text-[#7d8b7a] dark:text-[#6d7b6b]">to</span>
             <input
               type="date"
               name="dateTo"
               defaultValue={dateTo || ''}
-              className="px-2.5 py-1 text-xs border border-slate-300 rounded-md bg-white text-slate-800"
+              className="px-2.5 py-1 text-[13px] border border-[#cad5c7] dark:border-[#262f24] rounded-[4px] bg-[#ffffff] dark:bg-[#1a201a] text-[#252923] dark:text-[#e8ede9]"
             />
             <button
               type="submit"
-              className="px-3 py-1 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-md transition"
+              className="px-3 py-1 bg-[#8ba079] hover:bg-[#718661] text-white dark:text-[#121611] text-sm font-medium rounded-[4px] transition cursor-pointer"
             >
-              Apply Dates
+              Apply
             </button>
             {(dateFrom || dateTo) && (
               <Link
                 href={`/admin/complaints?${status ? `status=${status}&` : ''}${category ? `category=${category}` : ''}`}
-                className="text-xs text-rose-600 hover:underline ml-1"
+                className="text-[13px] text-[#975d44] dark:text-[#c4795c] hover:underline ml-1 font-medium"
               >
-                Clear Dates
+                Clear
               </Link>
             )}
           </div>
@@ -187,16 +184,16 @@ export default async function AdminComplaintsPage({ searchParams }: AdminComplai
 
       {/* Complaints List Table / Grid */}
       {complaints.length === 0 ? (
-        <div className="bg-white rounded-xl border border-dashed border-slate-300 p-12 text-center space-y-2">
-          <FileText className="w-12 h-12 text-slate-300 mx-auto" />
-          <h3 className="font-semibold text-slate-700 text-base">No complaints match your filters</h3>
-          <p className="text-xs text-slate-500">Try adjusting your filters above.</p>
+        <div className="bg-[#ffffff] dark:bg-[#1a201a] rounded-lg border border-[#cad5c7] dark:border-[#262f24] p-10 text-center space-y-2">
+          <FileText className="w-8 h-8 text-[#7d8b7a] dark:text-[#6d7b6b] mx-auto" />
+          <h3 className="font-semibold text-[#252923] dark:text-[#e8ede9] text-base">No complaints match your filters</h3>
+          <p className="text-sm text-[#576353] dark:text-[#9fae9d]">Try adjusting your filters above.</p>
         </div>
       ) : (
-        <div className="space-y-4">
-          <div className="text-xs text-slate-500 font-medium flex items-center justify-between px-1">
+        <div className="space-y-3.5">
+          <div className="text-[13px] text-[#576353] dark:text-[#9fae9d] font-medium flex items-center justify-between px-0.5">
             <span>Showing {complaints.length} complaint(s)</span>
-            <span className="text-slate-400">Click any card or row to update status & priority</span>
+            <span className="text-[#7d8b7a] dark:text-[#6d7b6b]">Click any card to update status & priority</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Building2, PlusCircle, FileText, Bell, LayoutDashboard, LogOut, ShieldCheck, User as UserIcon, Menu, X } from 'lucide-react';
 import { Role } from '@/lib/types';
+import { ThemeToggle } from './ThemeToggle';
 
 interface UserSession {
   id: string;
@@ -40,38 +41,38 @@ export function Navbar({ user }: NavbarProps) {
 
   const residentNavLinks = [
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-    { name: 'My Complaints', href: '/complaints', icon: FileText },
-    { name: 'New Complaint', href: '/complaints/new', icon: PlusCircle },
+    { name: 'My complaints', href: '/complaints', icon: FileText },
+    { name: 'New complaint', href: '/complaints/new', icon: PlusCircle },
     { name: 'Notices', href: '/notices', icon: Bell },
   ];
 
   const adminNavLinks = [
-    { name: 'Admin Dashboard', href: '/admin', icon: LayoutDashboard },
-    { name: 'All Complaints', href: '/admin/complaints', icon: FileText },
-    { name: 'Manage Notices', href: '/admin/notices', icon: Bell },
+    { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
+    { name: 'Complaints', href: '/admin/complaints', icon: FileText },
+    { name: 'Notices', href: '/admin/notices', icon: Bell },
   ];
 
   const navLinks = isAdmin ? adminNavLinks : residentNavLinks;
 
   return (
-    <header className="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
+    <header className="bg-[#ffffff] dark:bg-[#1a201a] border-b border-[#cad5c7] dark:border-[#262f24] sticky top-0 z-40 transition-colors">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-8">
+        <div className="flex justify-between items-center h-14">
           {/* Logo & Brand */}
           <div className="flex items-center gap-8">
             <Link
               href={user ? (isAdmin ? '/admin' : '/dashboard') : '/login'}
-              className="flex items-center gap-2.5 font-bold text-lg text-slate-900 hover:text-blue-600 transition"
+              className="flex items-center gap-2 text-base font-semibold text-[#252923] dark:text-[#e8ede9] hover:opacity-90 transition"
             >
-              <div className="w-9 h-9 bg-blue-600 text-white rounded-lg flex items-center justify-center shadow-xs">
-                <Building2 className="w-5 h-5" />
-              </div>
-              <span>Society<span className="text-blue-600">Track</span></span>
+              <Building2 className="w-5 h-5 text-[#8ba079]" />
+              <span className="tracking-tight">
+                Society<span className="text-[#975d44] dark:text-[#c4795c]">Track</span>
+              </span>
             </Link>
 
             {/* Desktop Navigation Links */}
             {user && (
-              <nav className="hidden md:flex items-center space-x-1">
+              <nav className="hidden md:flex items-center space-x-1.5">
                 {navLinks.map((item) => {
                   const Icon = item.icon;
                   const isActive = pathname === item.href;
@@ -79,10 +80,10 @@ export function Navbar({ user }: NavbarProps) {
                     <Link
                       key={item.name}
                       href={item.href}
-                      className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-medium transition ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-sm transition ${
                         isActive
-                          ? 'bg-blue-50 text-blue-700'
-                          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                          ? 'text-[#252923] dark:text-[#e8ede9] font-semibold bg-[#e8ede9]/60 dark:bg-[#222a20]'
+                          : 'text-[#576353] dark:text-[#9fae9d] font-medium hover:text-[#252923] dark:hover:text-[#e8ede9]'
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -94,27 +95,29 @@ export function Navbar({ user }: NavbarProps) {
             )}
           </div>
 
-          {/* Right Side: User Profile & Actions */}
+          {/* Right Side: Theme Toggle, User Profile & Actions */}
           <div className="flex items-center gap-3">
+            <ThemeToggle />
+
             {user ? (
               <div className="flex items-center gap-3">
                 <div className="hidden sm:flex flex-col items-end text-right">
-                  <span className="text-sm font-semibold text-slate-800 leading-tight">
+                  <span className="text-sm font-semibold text-[#252923] dark:text-[#e8ede9] leading-tight">
                     {user.name}
                   </span>
-                  <div className="flex items-center gap-1 mt-0.5">
+                  <div className="flex items-center gap-1.5 mt-0.5">
                     {isAdmin ? (
-                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-purple-800 border border-purple-200">
-                        <ShieldCheck className="w-2.5 h-2.5" />
+                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-[4px] text-[11px] font-semibold uppercase tracking-wider bg-[#fbf0ec] dark:bg-[#302019] text-[#975d44] dark:text-[#c4795c]">
+                        <ShieldCheck className="w-3 h-3" />
                         Admin
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-blue-800 border border-blue-200">
-                        <UserIcon className="w-2.5 h-2.5" />
+                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-[4px] text-[11px] font-semibold uppercase tracking-wider bg-[#e4ebe1] dark:bg-[#222c21] text-[#576353] dark:text-[#9fae9d]">
+                        <UserIcon className="w-3 h-3" />
                         Resident
                       </span>
                     )}
-                    <span className="text-xs text-slate-500">{user.email}</span>
+                    <span className="text-[13px] text-[#7d8b7a] dark:text-[#9fae9d]">{user.email}</span>
                   </div>
                 </div>
 
@@ -122,32 +125,32 @@ export function Navbar({ user }: NavbarProps) {
                   id="logout-btn"
                   onClick={handleLogout}
                   disabled={loggingOut}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-rose-600 hover:bg-rose-50 rounded-md border border-slate-200 transition"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-[#576353] dark:text-[#9fae9d] hover:text-[#975d44] dark:hover:text-[#c4795c] rounded-[6px] border border-[#cad5c7] dark:border-[#262f24] transition cursor-pointer"
                   title="Logout"
                 >
-                  <LogOut className="w-4 h-4" />
+                  <LogOut className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">{loggingOut ? '...' : 'Logout'}</span>
                 </button>
 
                 {/* Mobile Hamburger Toggle */}
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="md:hidden p-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                  className="md:hidden p-1.5 rounded-[6px] text-[#576353] dark:text-[#9fae9d] hover:text-[#252923] dark:hover:text-[#e8ede9]"
                 >
-                  {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                  {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
                 </button>
               </div>
             ) : (
               <div className="flex items-center gap-2">
                 <Link
                   href="/login"
-                  className="px-3 py-1.5 text-sm font-medium text-slate-700 hover:text-slate-900"
+                  className="px-3.5 py-1.5 text-sm font-medium text-[#576353] dark:text-[#9fae9d] hover:text-[#252923] dark:hover:text-[#e8ede9] transition"
                 >
                   Login
                 </Link>
                 <Link
                   href="/register"
-                  className="px-3 py-1.5 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-md transition shadow-xs"
+                  className="px-3.5 py-1.5 text-sm font-medium bg-[#8ba079] hover:bg-[#718661] text-white dark:text-[#121611] rounded-[6px] transition"
                 >
                   Register
                 </Link>
@@ -158,10 +161,10 @@ export function Navbar({ user }: NavbarProps) {
 
         {/* Mobile Dropdown Nav */}
         {user && mobileMenuOpen && (
-          <div className="md:hidden border-t border-slate-200 py-2 space-y-1">
-            <div className="px-3 py-2 bg-slate-50 rounded-md mb-2">
-              <p className="text-sm font-medium text-slate-800">{user.name}</p>
-              <p className="text-xs text-slate-500">{user.email} ({user.role})</p>
+          <div className="md:hidden border-t border-[#cad5c7] dark:border-[#262f24] py-2 space-y-1">
+            <div className="px-3 py-1.5 bg-[#f0f4f0] dark:bg-[#232b23] rounded-[6px] mb-1.5">
+              <p className="text-sm font-semibold text-[#252923] dark:text-[#e8ede9]">{user.name}</p>
+              <p className="text-[13px] text-[#576353] dark:text-[#9fae9d]">{user.email} ({user.role})</p>
             </div>
             {navLinks.map((item) => {
               const Icon = item.icon;
@@ -171,13 +174,13 @@ export function Navbar({ user }: NavbarProps) {
                   key={item.name}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-md text-base font-medium ${
+                  className={`flex items-center gap-2 px-3 py-2 rounded-[6px] text-sm ${
                     isActive
-                      ? 'bg-blue-50 text-blue-700'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                      ? 'text-[#252923] dark:text-[#e8ede9] font-semibold bg-[#e8ede9]/60 dark:bg-[#232b23]'
+                      : 'text-[#576353] dark:text-[#9fae9d] font-medium hover:text-[#252923] dark:hover:text-[#e8ede9]'
                   }`}
                 >
-                  <Icon className="w-5 h-5" />
+                  <Icon className="w-4 h-4" />
                   {item.name}
                 </Link>
               );

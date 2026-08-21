@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Status, Priority } from '@/lib/types';
 import { StatusBadge } from './StatusBadge';
 import { PriorityBadge } from './PriorityBadge';
-import { Calendar, Image as ImageIcon, MessageSquare, ChevronRight, User as UserIcon } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 export interface ComplaintSummary {
   id: string;
@@ -38,58 +38,52 @@ export function ComplaintCard({ complaint, hrefPrefix = '/complaints' }: Complai
   return (
     <Link
       href={`${hrefPrefix}/${complaint.id}`}
-      className="group block bg-white rounded-xl border border-slate-200 p-5 shadow-2xs hover:border-blue-300 hover:shadow-xs transition relative"
+      className={`group block bg-[#ffffff] dark:bg-[#1a201a] rounded-lg border border-[#cad5c7] dark:border-[#262f24] p-[18px] hover:border-[#8ba079] dark:hover:border-[#8ba079] transition relative ${
+        complaint.isOverdue ? 'border-l-2 border-l-[#975d44]' : ''
+      }`}
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+      <div className="flex items-center justify-between gap-2 mb-2 text-[13px] text-[#7d8b7a] dark:text-[#6d7b6b]">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">
+          <span className="font-medium text-[#576353] dark:text-[#9fae9d]">
             {complaint.category}
           </span>
-          <StatusBadge status={complaint.status} isOverdue={complaint.isOverdue} />
+          <span className="text-[#cad5c7] dark:text-[#262f24]">·</span>
           <PriorityBadge priority={complaint.priority} />
         </div>
-
-        <div className="flex items-center gap-1 text-xs text-slate-500 shrink-0">
-          <Calendar className="w-3.5 h-3.5 text-slate-400" />
-          <span>{formattedDate}</span>
-        </div>
+        <span className="text-[13px] shrink-0">{formattedDate}</span>
       </div>
 
-      <div className="mb-4">
-        <p className="text-slate-800 text-sm font-medium line-clamp-2 leading-relaxed">
+      <div className="mb-3.5">
+        <p className="text-[#252923] dark:text-[#e8ede9] text-[15px] font-semibold line-clamp-2 leading-snug">
           {complaint.description}
         </p>
       </div>
 
-      <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-        <div className="flex items-center gap-4">
+      <div className="pt-3 border-t border-[#cad5c7]/60 dark:border-[#262f24] flex items-center justify-between text-[13px] text-[#576353] dark:text-[#9fae9d]">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <StatusBadge status={complaint.status} isOverdue={complaint.isOverdue} />
           {complaint.resident && (
-            <span className="flex items-center gap-1 font-medium text-slate-700">
-              <UserIcon className="w-3.5 h-3.5 text-slate-400" />
+            <span className="text-[13px] text-[#7d8b7a] dark:text-[#6d7b6b]">
               {complaint.resident.name}
             </span>
           )}
-
           {complaint.photoUrl && (
-            <span className="flex items-center gap-1 text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
-              <ImageIcon className="w-3 h-3" />
-              Photo Attached
+            <span className="text-[11px] text-[#8ba079] font-medium">
+              Photo
             </span>
           )}
-
           {complaint._count && (
-            <span className="flex items-center gap-1 text-slate-500">
-              <MessageSquare className="w-3 h-3" />
+            <span className="text-[13px] text-[#7d8b7a] dark:text-[#6d7b6b]">
               {complaint._count.history} updates
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-0.5 text-blue-600 font-semibold group-hover:translate-x-1 transition-transform">
-          <span>View Details</span>
-          <ChevronRight className="w-4 h-4" />
-        </div>
+        <span className="text-sm font-medium text-[#8ba079] group-hover:underline inline-flex items-center gap-0.5 shrink-0">
+          View <ChevronRight className="w-3.5 h-3.5" />
+        </span>
       </div>
     </Link>
   );
 }
+

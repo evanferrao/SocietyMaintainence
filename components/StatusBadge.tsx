@@ -1,6 +1,5 @@
 import React from 'react';
 import { Status } from '@/lib/types';
-import { AlertCircle, Clock, CheckCircle2, Flame } from 'lucide-react';
 
 interface StatusBadgeProps {
   status: Status | string;
@@ -8,31 +7,30 @@ interface StatusBadgeProps {
 }
 
 export function StatusBadge({ status, isOverdue }: StatusBadgeProps) {
-  let badgeStyle = 'bg-blue-50 text-blue-700 border-blue-200';
+  let badgeStyle = 'bg-[#e4ebe1] dark:bg-[#222c21] text-[#252923] dark:text-[#bcc8b7] border-[#cad5c7] dark:border-[#262f24]';
+  let dotColor = 'bg-[#8ba079]';
   let label = 'Open';
-  let Icon = AlertCircle;
 
   if (status === Status.IN_PROGRESS || status === 'IN_PROGRESS') {
-    badgeStyle = 'bg-amber-50 text-amber-700 border-amber-200';
-    label = 'In Progress';
-    Icon = Clock;
+    badgeStyle = 'bg-[#fef8ee] dark:bg-[#2c2417] text-[#9c6117] dark:text-[#e5a85e] border-[#ebd1ad] dark:border-[#423420]';
+    dotColor = 'bg-[#d97706] dark:bg-[#e5a85e]';
+    label = 'In progress';
   } else if (status === Status.RESOLVED || status === 'RESOLVED') {
-    badgeStyle = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+    badgeStyle = 'bg-[#d8e2d4] dark:bg-[#1f281e] text-[#252923] dark:text-[#e8ede9] border-[#bcc8b7] dark:border-[#262f24]';
+    dotColor = 'bg-[#8ba079]';
     label = 'Resolved';
-    Icon = CheckCircle2;
   }
 
   return (
     <div className="inline-flex items-center gap-1.5 flex-wrap">
       <span
-        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border ${badgeStyle}`}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[13px] font-medium border ${badgeStyle}`}
       >
-        <Icon className="w-3.5 h-3.5" />
-        {label}
+        <span className={`w-1.5 h-1.5 rounded-full ${dotColor}`} />
+        <span>{label}</span>
       </span>
       {isOverdue && status !== Status.RESOLVED && (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700 border border-rose-300 animate-pulse">
-          <Flame className="w-3.5 h-3.5 text-rose-600" />
+        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#975d44] dark:bg-[#975d44] text-white">
           Overdue
         </span>
       )}

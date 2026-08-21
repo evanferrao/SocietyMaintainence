@@ -135,7 +135,7 @@ export default function AdminComplaintDetailPage() {
 
   if (loading) {
     return (
-      <div className="py-20 text-center text-sm text-slate-500">
+      <div className="py-20 text-center text-sm text-[#576353] dark:text-[#9fae9d]">
         Loading complaint details...
       </div>
     );
@@ -144,8 +144,8 @@ export default function AdminComplaintDetailPage() {
   if (!complaint) {
     return (
       <div className="py-20 text-center space-y-4">
-        <h2 className="text-xl font-bold text-slate-800">Complaint Not Found</h2>
-        <Link href="/admin/complaints" className="text-sm font-semibold text-blue-600 hover:underline">
+        <h2 className="text-xl font-bold text-[#252923] dark:text-[#e8ede9]">Complaint Not Found</h2>
+        <Link href="/admin/complaints" className="text-sm font-semibold text-[#526d42] dark:text-[#9fb48d] hover:underline">
           Return to complaints
         </Link>
       </div>
@@ -161,81 +161,82 @@ export default function AdminComplaintDetailPage() {
   });
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-8">
       {/* Breadcrumb */}
       <div>
         <Link
           href="/admin/complaints"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#576353] dark:text-[#9fae9d] hover:text-[#252923] dark:hover:text-[#e8ede9] transition"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          Back to All Complaints
+          <ArrowLeft className="w-4 h-4" />
+          Back to all complaints
         </Link>
       </div>
 
       {/* Main Complaint Info Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-slate-100">
+      <div className="bg-[#ffffff] dark:bg-[#1a201a] rounded-lg border border-[#cad5c7] dark:border-[#262f24] p-6 sm:p-7 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#cad5c7] dark:border-[#262f24]">
           <div>
-            <div className="flex items-center gap-2 mb-2 flex-wrap">
-              <span className="text-xs font-mono font-bold text-slate-400">
+            <div className="flex items-center gap-2.5 mb-2.5 flex-wrap">
+              <span className="text-[13px] font-mono font-medium text-[#7d8b7a] dark:text-[#6d7b6b]">
                 #{complaint.id.slice(-8).toUpperCase()}
               </span>
-              <span className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">
+              <span className="font-medium text-[13px] text-[#576353] dark:text-[#9fae9d]">
                 {complaint.category}
               </span>
-              <StatusBadge status={complaint.status} isOverdue={complaint.isOverdue} />
+              <span className="text-[#cad5c7] dark:text-[#262f24]">·</span>
               <PriorityBadge priority={complaint.priority} />
+              <StatusBadge status={complaint.status} isOverdue={complaint.isOverdue} />
             </div>
 
-            <h1 className="text-2xl font-extrabold text-slate-900 leading-snug">
-              {complaint.category} Request
+            <h1 className="text-2xl sm:text-[26px] font-semibold text-[#252923] dark:text-[#e8ede9] leading-snug">
+              {complaint.category} maintenance request
             </h1>
           </div>
 
           {/* Resident Contact Info */}
-          <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 text-xs space-y-1.5 shrink-0">
-            <div className="font-bold text-slate-700 uppercase tracking-wider text-[11px] mb-1">
-              Resident Details
+          <div className="bg-[#f0f4f0] dark:bg-[#202720] p-3.5 rounded-[6px] text-[13px] space-y-1.5 shrink-0">
+            <div className="font-medium text-[#7d8b7a] dark:text-[#9fae9d] text-[12px] mb-0.5">
+              Resident details
             </div>
-            <div className="flex items-center gap-1.5 font-medium text-slate-800">
-              <UserIcon className="w-3.5 h-3.5 text-slate-400" />
+            <div className="flex items-center gap-1.5 font-medium text-[#252923] dark:text-[#e8ede9]">
+              <UserIcon className="w-4 h-4 text-[#8ba079]" />
               <span>{complaint.resident.name}</span>
             </div>
-            <div className="flex items-center gap-1.5 text-slate-500">
-              <Mail className="w-3.5 h-3.5 text-slate-400" />
+            <div className="flex items-center gap-1.5 text-[#576353] dark:text-[#9fae9d]">
+              <Mail className="w-4 h-4 text-[#8ba079]" />
               <span>{complaint.resident.email}</span>
             </div>
-            <div className="flex items-center gap-1.5 text-slate-400 pt-1">
-              <Calendar className="w-3.5 h-3.5" />
+            <div className="flex items-center gap-1.5 text-[#7d8b7a] dark:text-[#6d7b6b] pt-0.5">
+              <Calendar className="w-4 h-4" />
               <span>{createdDate}</span>
             </div>
           </div>
         </div>
 
         {/* Description */}
-        <div className="py-6 border-b border-slate-100">
-          <h2 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
-            Resident Description
+        <div className="py-2">
+          <h2 className="text-[13px] font-medium text-[#7d8b7a] dark:text-[#9fae9d] mb-2">
+            Resident description
           </h2>
-          <p className="text-slate-800 text-sm leading-relaxed whitespace-pre-wrap">
+          <p className="text-[#252923] dark:text-[#e8ede9] text-[15px] leading-relaxed whitespace-pre-wrap">
             {complaint.description}
           </p>
         </div>
 
         {/* Attached Photo */}
         {complaint.photoUrl && (
-          <div className="pt-6">
-            <h2 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-              <ImageIcon className="w-4 h-4 text-blue-600" />
-              Attached Photo
+          <div className="pt-4 border-t border-[#cad5c7]/60 dark:border-[#262f24]">
+            <h2 className="text-[13px] font-medium text-[#7d8b7a] dark:text-[#9fae9d] mb-2.5 flex items-center gap-1.5">
+              <ImageIcon className="w-4 h-4 text-[#8ba079]" />
+              Attached photo
             </h2>
-            <div className="inline-block rounded-xl overflow-hidden border border-slate-200 shadow-2xs max-w-md">
+            <div className="inline-block rounded-lg overflow-hidden border border-[#cad5c7] dark:border-[#262f24] max-w-md">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={complaint.photoUrl}
-                alt="Complaint Attached"
-                className="w-full h-auto object-cover max-h-80"
+                alt="Complaint attached"
+                className="w-full h-auto object-cover max-h-72"
               />
             </div>
           </div>
@@ -243,27 +244,26 @@ export default function AdminComplaintDetailPage() {
       </div>
 
       {/* Admin Action Card: Update Status & Priority */}
-      <div className="bg-white rounded-2xl border border-blue-200 ring-4 ring-blue-50/50 p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="border-b border-slate-100 pb-4">
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-blue-600" />
-            Admin Action: Update Status & Priority
+      <div className="bg-[#ffffff] dark:bg-[#1a201a] rounded-lg border border-[#cad5c7] dark:border-[#262f24] p-6 sm:p-7 space-y-5">
+        <div className="border-b border-[#cad5c7] dark:border-[#262f24] pb-3">
+          <h2 className="text-lg font-semibold text-[#252923] dark:text-[#e8ede9]">
+            Admin action: Update status & priority
           </h2>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-sm text-[#576353] dark:text-[#9fae9d] mt-0.5">
             Status transitions automatically record history and send an email update to the resident.
           </p>
         </div>
 
         {error && (
-          <div className="p-4 rounded-lg bg-rose-50 border border-rose-200 flex items-start gap-3 text-rose-700 text-sm">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+          <div className="p-3 rounded-[6px] bg-[#fbf0ec] dark:bg-[#302019] text-[#975d44] dark:text-[#c4795c] flex items-start gap-2 text-sm">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="p-4 rounded-lg bg-emerald-50 border border-emerald-200 flex items-start gap-3 text-emerald-700 text-sm">
-            <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
+          <div className="p-3 rounded-[6px] bg-[#f0f4f0] dark:bg-[#202720] text-[#252923] dark:text-[#e8ede9] flex items-start gap-2 text-sm">
+            <CheckCircle2 className="w-4 h-4 text-[#8ba079] shrink-0 mt-0.5" />
             <span>{successMsg}</span>
           </div>
         )}
@@ -272,43 +272,43 @@ export default function AdminComplaintDetailPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Status Selector */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                Complaint Status
+              <label className="block text-[13px] font-medium text-[#576353] dark:text-[#9fae9d] mb-1.5">
+                Complaint status
               </label>
               <select
                 id="admin-status-select"
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value as Status)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 bg-white text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+                className="w-full px-3 py-2 rounded-[6px] border border-[#cad5c7] dark:border-[#262f24] text-[#252923] dark:text-[#e8ede9] bg-[#ffffff] dark:bg-[#1a201a] text-sm font-medium focus:ring-1 focus:ring-[#8ba079] focus:outline-hidden"
               >
-                <option value={Status.OPEN}>OPEN (Awaiting action)</option>
-                <option value={Status.IN_PROGRESS}>IN_PROGRESS (Technician assigned / Working)</option>
-                <option value={Status.RESOLVED}>RESOLVED (Issue completed)</option>
+                <option value={Status.OPEN}>Open (Awaiting action)</option>
+                <option value={Status.IN_PROGRESS}>In progress (Working / Assigned)</option>
+                <option value={Status.RESOLVED}>Resolved (Issue completed)</option>
               </select>
             </div>
 
             {/* Priority Selector */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                Priority Level
+              <label className="block text-[13px] font-medium text-[#576353] dark:text-[#9fae9d] mb-1.5">
+                Priority level
               </label>
               <select
                 id="admin-priority-select"
                 value={selectedPriority}
                 onChange={(e) => setSelectedPriority(e.target.value as Priority)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 bg-white text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+                className="w-full px-3 py-2 rounded-[6px] border border-[#cad5c7] dark:border-[#262f24] text-[#252923] dark:text-[#e8ede9] bg-[#ffffff] dark:bg-[#1a201a] text-sm font-medium focus:ring-1 focus:ring-[#8ba079] focus:outline-hidden"
               >
-                <option value={Priority.LOW}>LOW</option>
-                <option value={Priority.MEDIUM}>MEDIUM</option>
-                <option value={Priority.HIGH}>HIGH</option>
+                <option value={Priority.LOW}>Low</option>
+                <option value={Priority.MEDIUM}>Medium</option>
+                <option value={Priority.HIGH}>High</option>
               </select>
             </div>
           </div>
 
           {/* Optional Action Note */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-              Status Change Note / Technician Remark (Optional)
+            <label className="block text-[13px] font-medium text-[#576353] dark:text-[#9fae9d] mb-1.5">
+              Status change note / technician remark (optional)
             </label>
             <input
               id="admin-note-input"
@@ -316,7 +316,7 @@ export default function AdminComplaintDetailPage() {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="e.g. Technician assigned for 2:30 PM inspection / Tap valve replaced"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 placeholder:text-slate-400 text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+              className="w-full px-3.5 py-2.5 rounded-[6px] border border-[#cad5c7] dark:border-[#262f24] text-[#252923] dark:text-[#e8ede9] placeholder:text-[#7d8b7a] dark:placeholder:text-[#6d7b6b] text-sm bg-[#ffffff] dark:bg-[#1a201a] focus:ring-1 focus:ring-[#8ba079] focus:outline-hidden"
             />
           </div>
 
@@ -325,20 +325,20 @@ export default function AdminComplaintDetailPage() {
               id="admin-save-update-btn"
               type="submit"
               disabled={updating}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold text-sm rounded-lg shadow-sm transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#8ba079] hover:bg-[#718661] disabled:opacity-50 text-white dark:text-[#121611] font-medium text-sm rounded-[6px] transition cursor-pointer"
             >
               <Save className="w-4 h-4" />
-              {updating ? 'Saving Update...' : 'Save & Record History'}
+              {updating ? 'Saving update...' : 'Save & record history'}
             </button>
           </div>
         </form>
       </div>
 
       {/* History Timeline */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-[#ffffff] dark:bg-[#1a201a] rounded-lg border border-[#cad5c7] dark:border-[#262f24] p-6 sm:p-7 space-y-5">
         <div>
-          <h2 className="text-lg font-bold text-slate-900">Audit History & Timeline</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="text-lg font-semibold text-[#252923] dark:text-[#e8ede9]">Audit history & timeline</h2>
+          <p className="text-sm text-[#576353] dark:text-[#9fae9d] mt-0.5">
             Full history of status transitions and notes logged for this complaint
           </p>
         </div>
