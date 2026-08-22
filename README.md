@@ -1,3 +1,11 @@
+# Demo Video
+https://youtu.be/CVNLuro-rSs
+
+
+# Live project demo
+http://societymaintainance.demo.evanferrao.com/
+
+
 # Society Maintenance Tracker
 
 A simple, complete, full-stack **Society Maintenance Tracker** web application built with Next.js, TypeScript, Tailwind CSS, Prisma, and SQLite / PostgreSQL.
